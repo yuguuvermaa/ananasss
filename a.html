@@ -1,0 +1,2535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Museum of Us — A Love Story</title>
+
+<!-- ====================================================================
+     FONTS
+     ==================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Italianno&family=Caveat:wght@400;500;600;700&family=Marcellus&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.3.1",
+    "react-dom": "https://esm.sh/react-dom@18.3.1",
+    "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+    "framer-motion": "https://esm.sh/framer-motion@11.3.19?deps=react@18.3.1,react-dom@18.3.1"
+  }
+}
+</script>
+
+<style>
+:root {
+  --cream:        #f7efe2;
+  --cream-deep:   #efe3cc;
+  --paper:        #f3e7cf;
+  --paper-deep:   #e6d3a8;
+  --coffee:       #8a5a2b;
+  --coffee-deep:  #5a3a1a;
+  --rose:         #e9a8a0;
+  --rose-deep:    #c97b75;
+  --rose-gold:    #c69f7b;
+  --burgundy:     #6b2c2a;
+  --burgundy-deep:#3a1010;
+  --ink:          #2a1810;
+  --gold:         #b78a4a;
+  --gold-glow:    #e8c98a;
+  --candle:       #ffd089;
+  --sakura:       #fbd5e0;
+  --sakura-deep:  #f29eb5;
+  --lily-white:   #faf3e7;
+  --lily-yellow:  #f4dba2;
+  --lavender:     #c9b8d8;
+  --lavender-deep:#7a6090;
+  --marigold:     #f4a04a;
+  --marigold-deep:#c66820;
+  --jasmine:      #fff8e6;
+  --jasmine-glow: #fdf0c4;
+  --daff-yellow:  #ffd54a;
+  --daff-deep:    #d49824;
+}
+
+html, body {
+  margin: 0; padding: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+#root { min-height: 100vh; }
+
+.f-display  { font-family: 'Italianno', cursive; font-weight: 400; }
+.f-serif    { font-family: 'Cormorant Garamond', serif; }
+.f-marcellus{ font-family: 'Marcellus', serif; }
+.f-fraunces { font-family: 'Fraunces', serif; }
+.f-hand     { font-family: 'Caveat', cursive; }
+
+/* ============================================
+   PAPER / TEXTURES
+   ============================================ */
+.grain::before {
+  content: ''; position: absolute; inset: 0;
+  pointer-events: none; opacity: 0.32;
+  mix-blend-mode: multiply;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(138,90,43,0.08) 0 1px, transparent 2px),
+    radial-gradient(circle at 70% 60%, rgba(138,90,43,0.06) 0 1px, transparent 2px),
+    radial-gradient(circle at 40% 80%, rgba(138,90,43,0.05) 0 1px, transparent 2px);
+  background-size: 7px 7px, 11px 11px, 13px 13px;
+}
+
+.vintage-paper {
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(138,90,43,0.10), transparent 55%),
+    radial-gradient(ellipse at 85% 90%, rgba(138,90,43,0.14), transparent 55%),
+    radial-gradient(ellipse at 50% 50%, rgba(255,240,210,0.45), transparent 70%),
+    linear-gradient(135deg, #f5e6c8 0%, #ead4a8 50%, #d9b97a 100%);
+  box-shadow:
+    inset 0 0 80px rgba(120, 70, 30, 0.25),
+    inset 0 0 200px rgba(80, 40, 10, 0.08),
+    0 30px 60px -20px rgba(90, 58, 26, 0.45),
+    0 10px 25px -10px rgba(60, 30, 10, 0.35);
+  position: relative;
+}
+.vintage-paper::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(80,40,10,0.22) 0%, transparent 6%),
+    radial-gradient(circle at 88% 82%, rgba(80,40,10,0.18) 0%, transparent 7%),
+    radial-gradient(circle at 70% 12%, rgba(80,40,10,0.10) 0%, transparent 5%),
+    radial-gradient(circle at 22% 88%, rgba(80,40,10,0.14) 0%, transparent 6%);
+  mix-blend-mode: multiply;
+}
+
+/* ============================================
+   CANDLELIGHT & GLOWS
+   ============================================ */
+.candlelight {
+  background: radial-gradient(
+    ellipse at 50% 100%,
+    rgba(255, 208, 137, 0.55) 0%,
+    rgba(255, 180, 100, 0.25) 25%,
+    rgba(255, 140, 70, 0.08) 50%,
+    transparent 75%);
+  filter: blur(8px);
+  animation: flicker 4s ease-in-out infinite;
+}
+@keyframes flicker {
+  0%, 100% { opacity: 0.9; transform: scale(1); }
+  25%      { opacity: 0.7; transform: scale(1.03); }
+  50%      { opacity: 1.0; transform: scale(0.98); }
+  75%      { opacity: 0.85; transform: scale(1.02); }
+}
+
+.gold-text {
+  background: linear-gradient(135deg, #c69f5b 0%, #f1d89a 35%, #b78a4a 65%, #f4dba2 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.soft-glow {
+  filter: drop-shadow(0 0 24px rgba(232,201,138,0.55))
+          drop-shadow(0 0 4px rgba(232,201,138,0.4));
+}
+
+/* ============================================
+   PETAL SHAPES (per flower)
+   ============================================ */
+.petal-fall-container {
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 40;
+  overflow: hidden;
+}
+.petal-item { position: absolute; will-change: transform; }
+
+/* Rose petal */
+.p-rose {
+  width: 22px; height: 26px;
+  background: linear-gradient(135deg, #f4c2bd 0%, #e08c8c 60%, #b85c5c 100%);
+  border-radius: 100% 10% 100% 10% / 100% 10% 100% 10%;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+}
+.p-rose.light { background: linear-gradient(135deg,#fbe0d8 0%,#f1a8a0 100%); }
+.p-rose.deep  { background: linear-gradient(135deg,#c97b75 0%,#6b2c2a 100%); }
+
+/* Cherry blossom (5 small soft petals merged into one shape) */
+.p-sakura {
+  width: 24px; height: 24px;
+  background:
+    radial-gradient(circle at 50% 30%, #ffffff 0%, var(--sakura) 40%, var(--sakura-deep) 100%);
+  border-radius: 50% 10% 50% 10% / 50% 10% 50% 10%;
+  filter: drop-shadow(0 2px 3px rgba(220,140,170,0.4));
+  position: relative;
+}
+.p-sakura::before {
+  content: ''; position: absolute; inset: 25%;
+  background: radial-gradient(circle, #fff 0%, var(--sakura) 100%);
+  border-radius: 50%;
+}
+
+/* Lily petal (long, elegant, cream with gold) */
+.p-lily {
+  width: 16px; height: 38px;
+  background: linear-gradient(180deg, var(--lily-white) 0%, #f5e6c8 60%, #e8c98a 100%);
+  border-radius: 50% 50% 50% 50% / 80% 80% 20% 20%;
+  filter: drop-shadow(0 2px 4px rgba(180,140,70,0.3));
+  position: relative;
+}
+.p-lily::after {
+  content: ''; position: absolute; left: 50%; top: 15%;
+  width: 2px; height: 70%;
+  background: linear-gradient(180deg, transparent, rgba(180,120,30,0.4), transparent);
+  transform: translateX(-50%);
+}
+
+/* Lavender (tiny purple cluster) */
+.p-lavender {
+  width: 12px; height: 12px;
+  background: radial-gradient(circle, var(--lavender) 0%, var(--lavender-deep) 100%);
+  border-radius: 50% 30% 50% 30%;
+  filter: drop-shadow(0 1px 3px rgba(100,70,140,0.3));
+}
+
+/* Daffodil (yellow, cup-shaped) */
+.p-daff {
+  width: 22px; height: 22px;
+  background:
+    radial-gradient(circle at 50% 50%, var(--daff-deep) 0%, var(--daff-deep) 20%, var(--daff-yellow) 22%, var(--daff-yellow) 100%);
+  border-radius: 50% 20% 50% 20%;
+  filter: drop-shadow(0 2px 3px rgba(180,130,30,0.35));
+}
+
+/* Marigold (orange-gold layered ball) */
+.p-marigold {
+  width: 20px; height: 20px;
+  background:
+    radial-gradient(circle at 35% 35%, #ffe2b0 0%, var(--marigold) 50%, var(--marigold-deep) 100%);
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 4px rgba(120,50,0,0.4),
+    0 2px 5px rgba(120,50,0,0.25);
+}
+
+/* Jasmine (small star-shaped white) */
+.p-jasmine {
+  width: 14px; height: 14px;
+  background: radial-gradient(circle, #fff 0%, var(--jasmine) 60%, var(--jasmine-glow) 100%);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  filter: drop-shadow(0 0 6px rgba(253,240,196,0.7));
+}
+
+/* Generic falling animation, varied by JS */
+@keyframes drift {
+  0%   { transform: translate3d(0, -10vh, 0) rotate(0deg);   opacity: 0; }
+  10%  { opacity: var(--end-op, 0.85); }
+  50%  { transform: translate3d(var(--drift, 40px), 50vh, 0) rotate(180deg); }
+  90%  { opacity: var(--end-op, 0.85); }
+  100% { transform: translate3d(calc(var(--drift, 40px) * -1), 110vh, 0) rotate(360deg); opacity: 0; }
+}
+
+/* ============================================
+   PARTICLES
+   ============================================ */
+.particle {
+  position: fixed;
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3c4 0%, #e8c98a 60%, transparent 100%);
+  box-shadow: 0 0 8px #f4dba2, 0 0 16px rgba(232,201,138,0.5);
+  pointer-events: none; z-index: 25;
+}
+
+/* ============================================
+   FRAMES
+   ============================================ */
+.polaroid {
+  background: linear-gradient(180deg, #fbf5e7 0%, #f0e5c8 100%);
+  padding: 14px 14px 42px 14px;
+  border-radius: 2px;
+  box-shadow:
+    0 1px 1px rgba(0,0,0,0.05),
+    0 12px 24px -8px rgba(90,58,26,0.35),
+    0 30px 50px -20px rgba(60,30,10,0.35),
+    inset 0 0 30px rgba(140,90,40,0.06);
+  position: relative;
+}
+.polaroid::before {
+  content: ''; position: absolute;
+  top: -8px; left: 50%; transform: translateX(-50%) rotate(-2deg);
+  width: 80px; height: 22px;
+  background: linear-gradient(180deg, rgba(232,201,138,0.45) 0%, rgba(232,201,138,0.15) 100%);
+  border-radius: 2px; box-shadow: 0 2px 6px rgba(80,40,10,0.2);
+}
+.museum-frame {
+  background: linear-gradient(135deg, #c69f5b 0%, #8a5a2b 50%, #c69f5b 100%);
+  padding: 18px; border-radius: 4px;
+  box-shadow:
+    0 0 0 1px rgba(255,220,170,0.4) inset,
+    0 0 0 4px #5a3a1a inset,
+    0 30px 60px -25px rgba(60,30,10,0.7),
+    0 10px 30px -10px rgba(0,0,0,0.4);
+  position: relative;
+}
+.museum-frame::after {
+  content: ''; position: absolute; inset: 12px;
+  border: 1px solid rgba(255,235,200,0.25);
+  pointer-events: none; border-radius: 2px;
+}
+
+.img-placeholder {
+  background:
+    repeating-linear-gradient(45deg, rgba(138,90,43,0.05) 0 10px, rgba(138,90,43,0.10) 10px 20px),
+    linear-gradient(135deg, #e6d3a8 0%, #c69f7b 100%);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(90,58,26,0.55);
+  font-family: 'Caveat', cursive; font-size: 1.15rem; text-align: center;
+}
+
+/* ============================================
+   DOOR (the magical entry) — DOUBLE DOOR w/ carvings
+   ============================================ */
+.door-scene {
+  position: fixed; inset: 0;
+  z-index: 200;
+  perspective: 1800px;
+  perspective-origin: 50% 50%;
+  pointer-events: none;
+}
+
+/* the stone/wood archway behind the doors */
+.door-frame {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 460px; max-width: 88vw;
+  height: 640px; max-height: 88vh;
+  border-radius: 230px 230px 12px 12px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(232, 201, 138, 0.18), transparent 60%),
+    linear-gradient(180deg, #3a2410 0%, #2a1810 50%, #1a0f0a 100%);
+  box-shadow:
+    inset 0 0 0 8px rgba(232, 201, 138, 0.18),
+    inset 0 0 0 14px rgba(0, 0, 0, 0.4),
+    inset 0 0 60px rgba(0, 0, 0, 0.7),
+    0 50px 100px rgba(0, 0, 0, 0.8),
+    0 0 80px rgba(232, 201, 138, 0.12);
+  padding: 18px;
+}
+/* keystone ornament at top */
+.door-frame::before {
+  content: '';
+  position: absolute;
+  top: -22px; left: 50%;
+  transform: translateX(-50%);
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 35%, #f4dba2 0%, #b78a4a 50%, #5a3a1a 100%);
+  box-shadow:
+    inset 0 -6px 12px rgba(0, 0, 0, 0.4),
+    inset 0 6px 12px rgba(255, 220, 170, 0.5),
+    0 8px 20px rgba(0, 0, 0, 0.6),
+    0 0 30px rgba(232, 201, 138, 0.4);
+  z-index: 6;
+}
+
+/* arched stained-glass transom (the half-circle above the doors) */
+.door-arch {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 200px;
+  border-radius: 230px 230px 0 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 100%,
+      rgba(255, 220, 170, 0.95) 0%,
+      rgba(255, 180, 100, 0.55) 25%,
+      rgba(201, 123, 117, 0.4) 45%,
+      rgba(107, 44, 42, 0.5) 70%,
+      rgba(58, 36, 16, 0.9) 100%);
+  box-shadow:
+    inset 0 -4px 0 rgba(232, 201, 138, 0.6),
+    inset 0 0 40px rgba(0, 0, 0, 0.5);
+}
+/* radiating gold "rays" in the arch */
+.door-arch::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    conic-gradient(from 180deg at 50% 100%,
+      transparent 0deg,
+      rgba(232, 201, 138, 0.4) 30deg, transparent 35deg,
+      transparent 60deg,
+      rgba(232, 201, 138, 0.5) 75deg, transparent 80deg,
+      transparent 100deg,
+      rgba(232, 201, 138, 0.6) 90deg, transparent 95deg,
+      transparent 120deg,
+      rgba(232, 201, 138, 0.5) 105deg, transparent 110deg,
+      transparent 150deg,
+      rgba(232, 201, 138, 0.4) 150deg, transparent 155deg,
+      transparent 360deg);
+  mix-blend-mode: screen;
+  opacity: 0.8;
+}
+/* leaded glass mullions (vertical dividers) */
+.door-arch::after {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg,
+      transparent 33%, rgba(232, 201, 138, 0.4) 33%, rgba(232, 201, 138, 0.4) 33.5%, transparent 33.5%,
+      transparent 66%, rgba(232, 201, 138, 0.4) 66%, rgba(232, 201, 138, 0.4) 66.5%, transparent 66.5%);
+}
+
+/* the two doors, side by side */
+.door-pair {
+  position: absolute;
+  top: 200px; left: 18px; right: 18px; bottom: 18px;
+  display: flex;
+  transform-style: preserve-3d;
+}
+
+.door-leaf {
+  position: relative;
+  flex: 1;
+  transform-style: preserve-3d;
+  transition: transform 1.6s cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+.door-leaf.left  { transform-origin: left center; }
+.door-leaf.right { transform-origin: right center; }
+.door-pair.opening .door-leaf.left  { transform: rotateY(-105deg); }
+.door-pair.opening .door-leaf.right { transform: rotateY(105deg); }
+
+/* the actual door panel surface */
+.door-leaf::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    /* subtle wood grain */
+    repeating-linear-gradient(180deg,
+      rgba(60, 30, 10, 0.18) 0 2px,
+      transparent 2px 6px,
+      rgba(60, 30, 10, 0.08) 6px 7px,
+      transparent 7px 14px),
+    /* highlight on inner edge */
+    linear-gradient(135deg, rgba(255, 220, 170, 0.18) 0%, transparent 30%),
+    /* main wood gradient */
+    linear-gradient(135deg, #8a5a2b 0%, #6b4220 50%, #4a2c12 100%);
+  box-shadow:
+    /* gold frame inside */
+    inset 0 0 0 3px rgba(232, 201, 138, 0.7),
+    inset 0 0 0 5px rgba(60, 30, 10, 0.8),
+    /* inner shadow for depth */
+    inset 0 0 60px rgba(0, 0, 0, 0.55);
+}
+.door-leaf.left::before  { border-radius: 0 0 0 4px; }
+.door-leaf.right::before { border-radius: 0 0 4px 0; }
+
+/* TWO carved panels per door (upper + lower rectangles with gold borders) */
+.door-leaf .panel {
+  position: absolute;
+  left: 14%; right: 14%;
+  border: 1.5px solid rgba(232, 201, 138, 0.6);
+  border-radius: 4px;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(255, 220, 170, 0.08), transparent 70%),
+    linear-gradient(135deg, rgba(0, 0, 0, 0.25), transparent 50%);
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.4),
+    inset 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+.door-leaf .panel.upper { top: 10%;  height: 35%; }
+.door-leaf .panel.lower { bottom: 8%; height: 35%; }
+
+/* the carved ornament inside each panel — a fleur-de-lis style mark */
+.door-leaf .panel::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 28px; height: 38px;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(232, 201, 138, 0.85), transparent 70%);
+  clip-path: polygon(50% 0%, 65% 22%, 90% 15%, 70% 45%, 100% 60%, 65% 65%, 75% 100%, 50% 80%, 25% 100%, 35% 65%, 0% 60%, 30% 45%, 10% 15%, 35% 22%);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+}
+
+/* heart-shaped knocker on each door, near the inner edge */
+.door-leaf .knocker {
+  position: absolute;
+  top: 50%;
+  width: 38px; height: 38px;
+  transform: translateY(-50%);
+  z-index: 5;
+}
+.door-leaf.left  .knocker { right: 14px; }
+.door-leaf.right .knocker { left:  14px; }
+.door-leaf .knocker::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 30% 30%, #f4dba2 0%, #b78a4a 50%, #5a3a1a 100%);
+  clip-path: path('M19 33 C 8 24, 0 16, 4 10 C 8 4, 14 6, 19 12 C 24 6, 30 4, 34 10 C 38 16, 30 24, 19 33 Z');
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+}
+.door-leaf .knocker::after {
+  content: '';
+  position: absolute;
+  top: 60%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #2a1810 0%, #0a0404 100%);
+  box-shadow: 0 0 6px rgba(232, 201, 138, 0.7);
+}
+
+/* tiny gold rivets on each panel corner */
+.door-leaf .panel .rivet {
+  position: absolute;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #f4dba2 0%, #8a5a2b 100%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+.door-leaf .panel .rivet.tl { top:    6px; left:  6px; }
+.door-leaf .panel .rivet.tr { top:    6px; right: 6px; }
+.door-leaf .panel .rivet.bl { bottom: 6px; left:  6px; }
+.door-leaf .panel .rivet.br { bottom: 6px; right: 6px; }
+
+/* light flooding from BEHIND the doors */
+.door-light-source {
+  position: absolute;
+  top: 200px; left: 18px; right: 18px; bottom: 18px;
+  background:
+    radial-gradient(ellipse at 50% 50%,
+      rgba(255, 235, 200, 1) 0%,
+      rgba(255, 200, 130, 0.85) 18%,
+      rgba(255, 160, 90, 0.55) 35%,
+      rgba(201, 123, 117, 0.3) 55%,
+      transparent 75%);
+  filter: blur(20px);
+  opacity: 0;
+  transition: opacity 1.6s ease-out;
+  z-index: 1;
+}
+.door-pair.opening ~ .door-light-source { opacity: 1; }
+
+/* outward halo when doors open */
+.door-halo {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 460px; height: 640px;
+  max-width: 88vw; max-height: 88vh;
+  border-radius: 230px 230px 12px 12px;
+  background:
+    radial-gradient(ellipse at center,
+      rgba(255, 220, 170, 0.5) 0%,
+      rgba(255, 180, 100, 0.25) 30%,
+      transparent 70%);
+  filter: blur(40px);
+  opacity: 0;
+  transition: opacity 1.5s ease-out, transform 2s ease-out;
+  pointer-events: none;
+}
+.door-halo.lit {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.6);
+}
+
+/* room label above the door */
+.door-label {
+  position: absolute;
+  top: 8%; left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 5;
+  width: max-content;
+}
+
+/* ============================================
+   HALLWAY (museum corridor)
+   ============================================ */
+.hallway-floor {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(120,70,30,0.4) 0 1px,
+      transparent 1px 80px
+    ),
+    linear-gradient(180deg, #d9b97a 0%, #8a5a2b 70%, #3a2410 100%);
+}
+.hallway-wall {
+  background:
+    linear-gradient(180deg,
+      rgba(245,230,200,0.95) 0%,
+      rgba(217,185,122,0.85) 70%,
+      rgba(138,90,43,0.7) 100%);
+}
+
+/* ============================================
+   FLOWERS (CSS-drawn)
+   ============================================ */
+.rose-css { width: 80px; height: 80px; position: relative; display: inline-block; }
+.rose-css .pet {
+  position: absolute; width: 50px; height: 50px;
+  background: radial-gradient(circle at 35% 35%, #fbd0c4 0%, #e08c8c 50%, #a04848 100%);
+  border-radius: 100% 10% 100% 10% / 100% 10% 100% 10%;
+  top: 50%; left: 50%; transform-origin: 0% 0%;
+}
+.rose-css .pet:nth-child(1) { transform: translate(-50%,-50%) rotate(0deg); }
+.rose-css .pet:nth-child(2) { transform: translate(-50%,-50%) rotate(72deg);  filter: brightness(0.95); }
+.rose-css .pet:nth-child(3) { transform: translate(-50%,-50%) rotate(144deg); filter: brightness(0.9); }
+.rose-css .pet:nth-child(4) { transform: translate(-50%,-50%) rotate(216deg); filter: brightness(0.85); }
+.rose-css .pet:nth-child(5) { transform: translate(-50%,-50%) rotate(288deg); filter: brightness(0.8); }
+.rose-css .core {
+  position: absolute; width: 16px; height: 16px;
+  background: radial-gradient(circle, #6b2c2a 0%, #3a1010 100%);
+  border-radius: 50%; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  box-shadow: 0 0 12px rgba(232,201,138,0.6);
+}
+
+.daisy-css { width: 70px; height: 70px; position: relative; display: inline-block; }
+.daisy-css .dp {
+  position: absolute; width: 18px; height: 32px;
+  background: linear-gradient(180deg, #ffffff 0%, #fbf2dc 100%);
+  border-radius: 50%; top: 50%; left: 50%;
+  transform-origin: 50% 100%;
+  box-shadow: 0 1px 3px rgba(90,58,26,0.15);
+}
+.daisy-css .dc {
+  position: absolute; width: 18px; height: 18px;
+  background: radial-gradient(circle, #f4dba2 0%, #b78a4a 100%);
+  border-radius: 50%; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  box-shadow: 0 0 10px rgba(232,201,138,0.7);
+}
+
+.lily-css { width: 80px; height: 80px; position: relative; display: inline-block; }
+.lily-css .lp {
+  position: absolute; width: 22px; height: 50px;
+  background: linear-gradient(180deg, #fff 0%, #faf3e7 40%, #f4dba2 100%);
+  border-radius: 50% 50% 30% 30% / 80% 80% 20% 20%;
+  top: 50%; left: 50%; transform-origin: 50% 100%;
+  box-shadow: inset 0 -8px 12px rgba(180,120,30,0.2);
+}
+.lily-css .lc {
+  position: absolute; width: 14px; height: 14px;
+  background: radial-gradient(circle, #c66820 0%, #6b3010 100%);
+  border-radius: 50%; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+}
+
+.sakura-css { width: 70px; height: 70px; position: relative; display: inline-block; }
+.sakura-css .sp {
+  position: absolute; width: 26px; height: 32px;
+  background: radial-gradient(circle at 50% 70%, var(--sakura-deep) 0%, var(--sakura) 50%, #fff 90%);
+  border-radius: 50% 50% 30% 30% / 60% 60% 20% 20%;
+  top: 50%; left: 50%; transform-origin: 50% 100%;
+  clip-path: polygon(50% 0%, 100% 40%, 80% 100%, 20% 100%, 0% 40%);
+}
+.sakura-css .sc {
+  position: absolute; width: 10px; height: 10px;
+  background: radial-gradient(circle, #f4dba2 0%, #c66820 100%);
+  border-radius: 50%; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  box-shadow: 0 0 8px rgba(244,219,162,0.6);
+}
+
+@keyframes sway {
+  0%,100% { transform: rotate(-3deg); }
+  50%     { transform: rotate(3deg); }
+}
+.sway { animation: sway 6s ease-in-out infinite; transform-origin: bottom center; }
+.sway.d1 { animation-delay: -2s; }
+.sway.d2 { animation-delay: -4s; }
+.sway.d3 { animation-delay: -1s; }
+
+/* ============================================
+   STARFIELD
+   ============================================ */
+.starfield {
+  background:
+    radial-gradient(2px 2px at 20% 30%, #fff3c4 0%, transparent 100%),
+    radial-gradient(1px 1px at 60% 70%, #f4dba2 0%, transparent 100%),
+    radial-gradient(2px 2px at 80% 20%, #fff3c4 0%, transparent 100%),
+    radial-gradient(1px 1px at 35% 85%, #f4dba2 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 90% 50%, #fff3c4 0%, transparent 100%),
+    radial-gradient(1px 1px at 10% 60%, #f4dba2 0%, transparent 100%),
+    radial-gradient(2px 2px at 50% 10%, #fff3c4 0%, transparent 100%),
+    radial-gradient(1px 1px at 75% 90%, #f4dba2 0%, transparent 100%),
+    linear-gradient(180deg, #1a0f1a 0%, #2a1a2a 50%, #3a2820 100%);
+}
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--cream-deep); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--rose-gold), var(--coffee));
+  border-radius: 4px;
+}
+
+/* ============================================
+   UTILS
+   ============================================ */
+.divider-ornament {
+  display: flex; align-items: center; gap: 1rem;
+  color: var(--rose-gold);
+}
+.divider-ornament::before, .divider-ornament::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--rose-gold), transparent);
+}
+
+.cursor-romance {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path d='M12 21s-7-4.5-9-9c-1.5-3.5 0.5-7 4-7 2 0 3.5 1 5 3 1.5-2 3-3 5-3 3.5 0 5.5 3.5 4 7-2 4.5-9 9-9 9z' fill='%23c97b75' stroke='%236b2c2a' stroke-width='1.5'/></svg>") 12 12, auto;
+}
+
+@keyframes paper-float {
+  0%,100% { transform: translateY(0) rotate(-0.3deg); }
+  50%     { transform: translateY(-6px) rotate(0.4deg); }
+}
+.paper-float { animation: paper-float 8s ease-in-out infinite; }
+
+.heart-glow {
+  filter: drop-shadow(0 0 20px rgba(233,168,160,0.7))
+          drop-shadow(0 0 40px rgba(201,123,117,0.4));
+}
+@keyframes pulse-heart {
+  0%,100% { transform: scale(1); }
+  50%     { transform: scale(1.08); }
+}
+.pulse-heart { animation: pulse-heart 1.6s ease-in-out infinite; }
+
+::selection { background: var(--rose); color: var(--ink); }
+
+/* ============================================
+   CHAOS ROOM ERROR WINDOWS
+   ============================================ */
+.error-window {
+  background: linear-gradient(180deg, #fbf5e7 0%, #f0e1bf 100%);
+  border: 1px solid rgba(90,58,26,0.3); border-radius: 6px;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.6) inset,
+    0 18px 35px -12px rgba(60,30,10,0.35);
+  font-family: 'Marcellus', serif;
+}
+.error-titlebar {
+  background: linear-gradient(180deg, #c69f5b 0%, #8a5a2b 100%);
+  color: #fbf5e7; padding: 6px 12px;
+  border-radius: 5px 5px 0 0;
+  display: flex; align-items: center; gap: 8px;
+  font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.error-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+/* ============================================
+   NAV CONTROLS — elegant pill buttons w/ labels
+   ============================================ */
+.nav-pill {
+  position: fixed;
+  z-index: 50;
+  display: flex; align-items: center; gap: 0.85rem;
+  padding: 14px 22px;
+  background: rgba(247, 239, 226, 0.78);
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  border: 1px solid rgba(138, 90, 43, 0.28);
+  border-radius: 999px;
+  color: var(--coffee-deep);
+  cursor: pointer;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              background 0.4s ease, box-shadow 0.5s ease,
+              border-color 0.4s ease;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7) inset,
+    0 8px 24px -6px rgba(60, 30, 10, 0.28),
+    0 24px 50px -20px rgba(60, 30, 10, 0.35);
+  text-decoration: none;
+  user-select: none;
+}
+.nav-pill::before {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg,
+              rgba(232, 201, 138, 0.7) 0%,
+              transparent 35%,
+              transparent 65%,
+              rgba(232, 201, 138, 0.6) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  pointer-events: none; opacity: 0.9;
+}
+.nav-pill:hover {
+  background: rgba(251, 245, 231, 0.92);
+  border-color: rgba(201, 123, 117, 0.5);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.85) inset,
+    0 10px 28px -6px rgba(107, 44, 42, 0.35),
+    0 30px 60px -20px rgba(60, 30, 10, 0.45),
+    0 0 30px rgba(232, 201, 138, 0.35);
+}
+.nav-pill.next { right: 28px; bottom: 96px; }
+.nav-pill.prev { left: 28px;  bottom: 96px; }
+.nav-pill.next:hover { transform: translateX(4px); }
+.nav-pill.prev:hover { transform: translateX(-4px); }
+
+.nav-pill .arrow {
+  width: 32px; height: 32px; flex-shrink: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8a5a2b 0%, #5a3a1a 100%);
+  color: var(--gold-glow);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Marcellus', serif;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 220, 170, 0.4),
+    0 4px 10px rgba(60, 30, 10, 0.35);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-pill:hover .arrow { transform: scale(1.08); }
+.nav-pill .arrow.gold {
+  background: linear-gradient(135deg, #c69f5b 0%, #8a5a2b 100%);
+}
+
+.nav-pill .label {
+  display: flex; flex-direction: column; line-height: 1;
+  text-align: left;
+}
+.nav-pill.prev .label { text-align: right; }
+.nav-pill .label .hint {
+  font-family: 'Marcellus', serif;
+  font-size: 9px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: rgba(90, 58, 26, 0.65);
+  margin-bottom: 3px;
+}
+.nav-pill .label .room {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--burgundy);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+/* gentle attention-pull on the NEXT button when idle */
+@keyframes nav-breathe {
+  0%, 100% {
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.7) inset,
+      0 8px 24px -6px rgba(60, 30, 10, 0.28),
+      0 24px 50px -20px rgba(60, 30, 10, 0.35),
+      0 0 0 0 rgba(232, 201, 138, 0);
+  }
+  50% {
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.7) inset,
+      0 8px 24px -6px rgba(60, 30, 10, 0.28),
+      0 24px 50px -20px rgba(60, 30, 10, 0.35),
+      0 0 28px 4px rgba(232, 201, 138, 0.35);
+  }
+}
+.nav-pill.next:not(:hover) { animation: nav-breathe 3.6s ease-in-out infinite; }
+
+/* mobile: bring them in, smaller */
+@media (max-width: 640px) {
+  .nav-pill { padding: 10px 14px; gap: 0.5rem; bottom: 88px; }
+  .nav-pill.next { right: 14px; }
+  .nav-pill.prev { left: 14px; }
+  .nav-pill .arrow { width: 26px; height: 26px; }
+  .nav-pill .label .hint { font-size: 8px; letter-spacing: 0.3em; }
+  .nav-pill .label .room { font-size: 0.92rem; max-width: 90px; overflow: hidden; text-overflow: ellipsis; }
+}
+
+/* ============================================
+   PROGRESS / DOTS
+   ============================================ */
+.room-dots {
+  position: fixed; bottom: 28px; left: 50%;
+  transform: translateX(-50%); z-index: 50;
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 18px;
+  background: rgba(247,239,226,0.78);
+  backdrop-filter: blur(12px);
+  border-radius: 999px;
+  border: 1px solid rgba(138,90,43,0.25);
+  box-shadow: 0 6px 18px -6px rgba(60,30,10,0.25);
+}
+.room-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: rgba(138,90,43,0.35);
+  cursor: pointer; transition: all 0.35s ease;
+}
+.room-dot.active {
+  background: var(--burgundy);
+  width: 22px; border-radius: 4px;
+  box-shadow: 0 0 8px rgba(201,123,117,0.6);
+}
+.room-dot:hover { background: var(--rose-deep); }
+
+@media (max-width: 640px) {
+  .room-dots { bottom: 24px; gap: 8px; padding: 8px 14px; }
+  .room-dot { width: 6px; height: 6px; }
+  .room-dot.active { width: 18px; }
+}
+
+/* ============================================
+   SECTION BACKGROUNDS
+   ============================================ */
+.bg-welcome {
+  background:
+    radial-gradient(ellipse at top, #fbf5e7 0%, #f7efe2 40%, #efe3cc 100%);
+}
+.bg-gallery {
+  background: linear-gradient(180deg, #efe3cc 0%, #e6d3a8 50%, #efe3cc 100%);
+}
+.bg-chaos {
+  background: linear-gradient(180deg, #fbe0d8 0%, #f7efe2 50%, #efe3cc 100%);
+}
+.bg-letter {
+  background: radial-gradient(ellipse at center, #3a2820 0%, #2a1810 60%, #1a0f0a 100%);
+}
+.bg-garden {
+  background: linear-gradient(180deg, #f7efe2 0%, #f1c0b8 50%, #d99a8e 100%);
+}
+.bg-future {
+  background: linear-gradient(180deg, #d99a8e 0%, #6b3c4a 50%, #2a1a2a 100%);
+}
+.bg-secret {
+  background: radial-gradient(ellipse at center, #3a1010 0%, #1a0808 60%, #0a0404 100%);
+}
+.bg-outro {
+  background: linear-gradient(180deg, #1a0f1a 0%, #2a1a2a 50%, #3a2820 100%);
+}
+.bg-hub {
+  background:
+    radial-gradient(ellipse at 50% 70%, rgba(232,201,138,0.4) 0%, transparent 60%),
+    linear-gradient(180deg, #2a1810 0%, #5a3a1a 60%, #8a5a2b 100%);
+}
+
+/* ============================================
+   ROOM CARDS (hub)
+   ============================================ */
+.room-card {
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.room-card .door-mini {
+  width: 100%; aspect-ratio: 2/3;
+  border-radius: 90px 90px 4px 4px;
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, #8a5a2b 0%, #5a3a1a 50%, #3a2410 100%);
+  box-shadow:
+    inset 0 0 0 4px #c69f5b,
+    inset 0 0 0 6px #5a3a1a,
+    0 20px 40px -15px rgba(0,0,0,0.6);
+  transition: all 0.4s ease;
+}
+.room-card .door-mini::before {
+  content: ''; position: absolute; inset: 14px;
+  border: 1px solid rgba(232,201,138,0.4);
+  border-radius: 80px 80px 2px 2px;
+}
+.room-card .door-glow {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 60%, rgba(255,220,170,0.4) 0%, transparent 60%);
+  opacity: 0; transition: opacity 0.4s ease;
+}
+.room-card:hover .door-glow { opacity: 1; }
+.room-card:hover .door-mini { box-shadow:
+  inset 0 0 0 4px #e8c98a,
+  inset 0 0 0 6px #5a3a1a,
+  0 30px 60px -15px rgba(0,0,0,0.7),
+  0 0 40px rgba(232,201,138,0.3);
+}
+</style>
+</head>
+
+<body class="cursor-romance">
+
+<!-- ============================================================
+     BACKGROUND MUSIC PLACEHOLDER
+     >>> REPLACE the src below with your romantic audio file path.
+     Suggested: soft piano / strings (e.g. /assets/audio/song.mp3)
+     Autoplay requires user interaction (handled by Enter button).
+     ============================================================ -->
+<audio id="bgMusic" loop preload="none">
+  <source src="song.mp3" type="audio/mpeg" />
+</audio>
+
+<div id="root"></div>
+
+<script type="module">
+import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
+import { createRoot } from 'react-dom/client';
+import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
+
+const h = React.createElement;
+
+/* ====================================================================
+   CONFIG — single source of truth for all editable content
+   ==================================================================== */
+const CONFIG = {
+
+  // ---- Personal ----
+  herName: "meraa gugluuu",                  // <<< REPLACE with her name
+  yourName: "Yours, gulluu",           // <<< REPLACE with your signature
+  anniversaryDate: "25 . 05 . 2025",   // <<< REPLACE e.g. "12 . 06 . 2025"
+
+  // ---- Welcome typewriter lines ----
+  welcomeTypewriter: [
+    "A whole year of youu.",
+    "A whole year of us.",
+    "Welcome to the museum I built in your name.",
+  ],
+
+  // ---- Welcome scrolling content (after typewriter) ----
+  welcomeProse: [
+    "I didn't know how to give you a year. So I built you a museum.",
+    "Walk slowly. Some rooms are loud with flowers. Some are quiet enough to hear the candle. One is hidden — but you'll find it. You always find me.",
+    "Every door here was built with one thought: that the world feels softer because you are in it.",
+  ],
+
+  // ---- Memory Gallery (Room II) ----
+  // <<< REPLACE imageUrl with paths to your photos
+  memories: [
+    { imageUrl: "a.jpeg", date: "The first day",         caption: "The day everything quietly began.",      style: "polaroid", rotation: -3 },
+    { imageUrl: "b.jpeg", date: "That evening",          caption: "We laughed so hard.",         style: "frame",    rotation:  2 },
+    { imageUrl: "c.jpeg", date: "",        caption: "Soaked, smiling, stupidly in love.",     style: "polaroid", rotation:  4 },
+    { imageUrl: "d.jpeg", date: "Our Drives drives",     caption: "Empty roads and your hand in mine.",     style: "frame",    rotation: -2 },
+    { imageUrl: "e.jpeg", date: "The little things",     caption: "Coffee, post-its, the way you say my name.", style: "polaroid", rotation: -5 },
+    { imageUrl: "f.jpeg", date: "That weekend away",     caption: "If memory had a flavor, it'd be this.",  style: "frame",    rotation:  3 },
+    { imageUrl: "g.jpeg", date: "Just because",          caption: "No occasion. The best ones never have one.", style: "polaroid", rotation:  2 },
+    { imageUrl: "h.jpeg", date: "The quiet morning",     caption: "You, asleep. Me, falling all over again.", style: "frame",    rotation: -3 },
+    { imageUrl: "i.jpeg", date: "Festival lights",       caption: "The whole sky was jealous of you.",      style: "polaroid", rotation:  5 },
+  ],
+
+  // ---- Memory exhibit intro plaque ----
+  galleryPlaque: "Curator's note: each frame is small. The life around it is not.",
+
+  // ---- Our Chaos (Room III) ----
+  chaosLines: [
+    { type: "error",   title: "system_warning.exe",   body: "Warning: dangerously high levels of cuteness detected. Recommended action: kiss her." },
+    { type: "error",   title: "fatal_crash.log",     body: "System crashed at 01:29 AM 25th May 2025. Cause: my gugluu accepted my proposall. Recovery impossible. Recovery not wanted." },
+    { type: "tease",   body: "you stole my heartt. and my entire personality. i want both back. (i don'tttt.)" },
+    { type: "flirt",   body: "if loving you were a crime, babyy i'd be doing life. and asking for extra time." },
+    { type: "error",   title: "memory_overflow.dll", body: "Stack overflow: too many cute moments queued. Memory will need a bigger heart." },
+    { type: "tease",   body: "people say we're sickeningly sweet. people are correct. people are also jealous." },
+    { type: "error",   title: "404_chill_not_found", body: "Error 404: 'being chill around you' could not be located. It appears I never had any." },
+    { type: "flirt",   body: "i'd write you a poem but my hands are full holding yours." },
+  ],
+  chaosFooter: "all crashes are user error. user error is you. user is not complaining.",
+
+  // ---- Love Letter (Room IV) ----
+  // <<< REPLACE with your actual letter & shayari
+  loveLetter: {
+    salutation: "My dearest,",
+    body: [
+      "myy babyy i've no wordsss to explainn how muchh i love youu how muchh you meann to meee, you've made me the happiestt personn on the entiree planettt, and i promisee to keep making you feel that wayyy every singlle dayy.",
+      "when we started datingg, i used to be a small irritating babyy, and you used to be a patient angel who put up with all my nonsense. look at us nowwww, still the same but somehow even more in lovee, even more ridiculousc, even more perfectt for each othere, i'm so grateful for youu and for uss, and i can't wait to see where this crazy beautiful journey takes uss.",
+      "i promisee you babyy i'll always and alwayss be there for youu, through all the ups and downs, the good days and the bad days, the lazy sundays and the crazy adventuress, i'll be your rock, your supportt, your biggest fan, and your forever lovee, i'll always cherish youu, respect youu, and adore youu, because youu deserve all the lovee in the worldd and moree.",
+    ],
+    verse: [
+      "Aap mile toh laga jaise rooh ko awaaz mil gayi,",
+      "Andar jo sadiyon se khamoshi thi, usse saans mil gayi.",
+      "Main duniya se ladta raha sirf zinda rehne ke liye,",
+      "Phir aap aaye aur mujhe jeene ki wajah mil gayi.",
+    ],
+    postscript: "P.S. I rewrote this letter four times. The first three were too small for what I meant.",
+    closing: "Forever a little bit yours,",
+    signature: "— gullaa",
+  },
+
+  // ---- Flower Garden (Room V) ----
+  gardenQuotes: [
+    { q: "You're the reason flowers learned to bloom twice.",                              author: "— a thought at 2am" },
+    { q: "If I had a rose for every time I thought of you, I'd be walking through a garden forever.", author: "— from a notebook" },
+    { q: "You laugh and somewhere, somehow, a daisy opens.",                               author: "— observed phenomenon" },
+    { q: "Tum mere baagh ki sabse pehli, sabse aakhri khushboo ho.",                       author: "— shayari, unfinished" },
+    { q: "Roses, lilies, daffodils, jasmine — I learned all their names because of you.",  author: "— a recent education" },
+    { q: "Every spring is a love letter you forgot you mailed.",                           author: "— spring, this year" },
+  ],
+  gardenIntro: "Step softly. Some of these flowers are real. Some of them are things I wanted to say but didn't have words for, so I planted them instead.",
+
+  // ---- Future Room (Room VI) ----
+  futureDreams: [
+    { icon: "✈",  title: "Paris in the rain",   body: "Coffee at a tiny café where neither of us speaks French and neither of us cares." },
+    { icon: "❀",  title: "A home of ours",      body: "A balcony for your flowers. A kitchen too small for both of us. We'll figure it out." },
+    { icon: "★",  title: "All the silly things", body: "Concerts. Road trips. Stupid arguments about pizza toppings. The whole loud, beautiful mess." },
+    { icon: "☾",  title: "Quiet sundays",       body: "Books I'll keep falling asleep in. Tea you'll keep finishing without telling me." },
+    { icon: "✦",  title: "The big things",      body: "Your firsts. My firsts. Ours. I want every single one of them with you." },
+    { icon: "∞",  title: "And then — quietly",  body: "Grey hair. Same hands. Same laugh. Same you." },
+  ],
+  futureClosing: "I don't want a perfect forever. I want a real one. Yours.",
+
+  // ---- Secret Room (Room VII) ----
+  secretMessage: {
+    line1: "you found itt.",
+    line2: "of course you did. you always find me.",
+    line3: "i love youuuu meri jaaann💋. in every room. in every yearrr. in every version of this life.",
+    line4: "happiestttt anniversaryyy💍, my loveee💗, youuu aree my everythingg princesss💖❤️.",
+  },
+
+  // ---- Outro (Room VIII) ----
+  outroMessage: "To many, many more years of you.",
+  outroSubline: "and many more rooms to build, together.",
+};
+
+
+/* ====================================================================
+   ROOMS DEFINITION — order, flower type, color, title, subtitle
+   ==================================================================== */
+const ROOMS = [
+  { id: 'welcome', title: 'The Welcome',     subtitle: 'Room I',    flower: 'sakura',   bg: 'bg-welcome',  numeral: 'I'    },
+  { id: 'gallery', title: 'The Gallery',     subtitle: 'Room II',   flower: 'rose',     bg: 'bg-gallery',  numeral: 'II'   },
+  { id: 'chaos',   title: 'The Chaos',       subtitle: 'Room III',  flower: 'marigold', bg: 'bg-chaos',    numeral: 'III'  },
+  { id: 'letter',  title: 'The Letter',      subtitle: 'Room IV',   flower: 'jasmine',  bg: 'bg-letter',   numeral: 'IV'   },
+  { id: 'garden',  title: 'Her Garden',      subtitle: 'Room V',    flower: 'lily',     bg: 'bg-garden',   numeral: 'V'    },
+  { id: 'future',  title: 'The Rooms Ahead', subtitle: 'Room VI',   flower: 'lavender', bg: 'bg-future',   numeral: 'VI'   },
+  { id: 'secret',  title: 'A Small Secret',  subtitle: 'Room VII',  flower: 'daff',     bg: 'bg-secret',   numeral: 'VII'  },
+  { id: 'outro',   title: 'Forever',         subtitle: 'Room VIII', flower: 'rose',     bg: 'bg-outro',    numeral: 'VIII' },
+];
+
+
+/* ====================================================================
+   FLOWER RAIN — different flower per room, with unique behaviour
+   ==================================================================== */
+function FlowerRain({ type = 'rose', count = 22 }) {
+  const items = useMemo(() => {
+    const arr = [];
+    for (let i = 0; i < count; i++) {
+      const size = 0.55 + Math.random() * 0.9;
+      const drift = (Math.random() * 90 - 45);
+      const dur = 12 + Math.random() * 14;
+      const delay = -Math.random() * dur;
+      const left = Math.random() * 100;
+      const variant = Math.floor(Math.random() * 3);
+      arr.push({ id: i, size, drift, dur, delay, left, variant });
+    }
+    return arr;
+  }, [type, count]);
+
+  return h('div', { className: 'petal-fall-container', 'aria-hidden': true },
+    items.map(p => {
+      const variantClass = type === 'rose'
+        ? (p.variant === 0 ? 'p-rose' : p.variant === 1 ? 'p-rose light' : 'p-rose deep')
+        : type === 'sakura'   ? 'p-sakura'
+        : type === 'lily'     ? 'p-lily'
+        : type === 'lavender' ? 'p-lavender'
+        : type === 'daff'     ? 'p-daff'
+        : type === 'marigold' ? 'p-marigold'
+        : type === 'jasmine'  ? 'p-jasmine'
+        : 'p-rose';
+      return h('div', {
+        key: p.id,
+        className: 'petal-item',
+        style: {
+          left: `${p.left}%`, top: '-10vh',
+          '--drift': `${p.drift}px`,
+          '--end-op': type === 'jasmine' ? 0.7 : 0.85,
+          animation: `drift ${p.dur}s linear ${p.delay}s infinite`,
+          transform: `scale(${p.size})`,
+        },
+      }, h('div', { className: variantClass }));
+    })
+  );
+}
+
+
+/* ====================================================================
+   PARTICLES (subtle warm dust)
+   ==================================================================== */
+function ParticlesLayer({ count = 24 }) {
+  const items = useMemo(() => Array.from({ length: count }).map((_, i) => ({
+    id: i,
+    left: Math.random() * 100, top: Math.random() * 100,
+    delay: Math.random() * 5, duration: 3 + Math.random() * 5,
+  })), [count]);
+
+  return h('div', { 'aria-hidden': true, style: { position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 20 } },
+    items.map(p =>
+      h(motion.div, {
+        key: p.id, className: 'particle',
+        style: { left: `${p.left}%`, top: `${p.top}%` },
+        animate: { opacity: [0.1, 0.9, 0.1], scale: [0.6, 1.2, 0.6] },
+        transition: { duration: p.duration, repeat: Infinity, delay: p.delay, ease: 'easeInOut' },
+      })
+    )
+  );
+}
+
+
+/* ====================================================================
+   TYPEWRITER
+   ==================================================================== */
+function Typewriter({ lines, startDelay = 0, lineDelay = 1200, speed = 55, className = '' }) {
+  const [displayed, setDisplayed] = useState(['']);
+  const [done, setDone] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    const timers = [];
+    const wait = (ms) => new Promise(r => timers.push(setTimeout(r, ms)));
+
+    (async () => {
+      await wait(startDelay);
+      for (let li = 0; li < lines.length; li++) {
+        if (cancelled) return;
+        const full = lines[li];
+        for (let i = 0; i <= full.length; i++) {
+          if (cancelled) return;
+          await wait(speed);
+          setDisplayed(prev => {
+            const next = [...prev];
+            next[li] = full.slice(0, i);
+            return next;
+          });
+        }
+        if (li < lines.length - 1) {
+          setDisplayed(prev => [...prev, '']);
+          await wait(lineDelay);
+        }
+      }
+      setDone(true);
+    })();
+    return () => { cancelled = true; timers.forEach(clearTimeout); };
+  }, []);
+
+  return h('div', { className },
+    displayed.map((t, i) =>
+      h('div', {
+        key: i,
+        className: i === displayed.length - 1 && !done
+          ? "after:content-['|'] after:ml-1 after:animate-pulse"
+          : '',
+      }, t || '\u00A0')
+    )
+  );
+}
+
+
+/* ====================================================================
+   CSS FLOWERS (used decoratively inside rooms)
+   ==================================================================== */
+function CSSRose({ size = 80, className = '' }) {
+  return h('div', { className: `rose-css sway ${className}`, style: { width: size, height: size } },
+    h('div', { className: 'pet' }), h('div', { className: 'pet' }), h('div', { className: 'pet' }),
+    h('div', { className: 'pet' }), h('div', { className: 'pet' }), h('div', { className: 'core' }),
+  );
+}
+function CSSDaisy({ size = 70, className = '' }) {
+  const petals = Array.from({ length: 8 }).map((_, i) =>
+    h('div', {
+      key: i, className: 'dp',
+      style: { transform: `translate(-50%,-100%) rotate(${i * 45}deg) translateY(-${size*0.25}px)` },
+    })
+  );
+  return h('div', { className: `daisy-css sway ${className}`, style: { width: size, height: size } },
+    petals, h('div', { className: 'dc' })
+  );
+}
+function CSSLily({ size = 80, className = '' }) {
+  const petals = Array.from({ length: 6 }).map((_, i) =>
+    h('div', {
+      key: i, className: 'lp',
+      style: { transform: `translate(-50%,-100%) rotate(${i * 60}deg) translateY(-${size*0.15}px)` },
+    })
+  );
+  return h('div', { className: `lily-css sway ${className}`, style: { width: size, height: size } },
+    petals, h('div', { className: 'lc' })
+  );
+}
+function CSSSakura({ size = 70, className = '' }) {
+  const petals = Array.from({ length: 5 }).map((_, i) =>
+    h('div', {
+      key: i, className: 'sp',
+      style: { transform: `translate(-50%,-100%) rotate(${i * 72}deg) translateY(-${size*0.2}px)` },
+    })
+  );
+  return h('div', { className: `sakura-css sway ${className}`, style: { width: size, height: size } },
+    petals, h('div', { className: 'sc' })
+  );
+}
+
+
+/* ====================================================================
+   DOOR TRANSITION — opens between rooms
+   ==================================================================== */
+function DoorTransition({ roomName, roomNumber, roomFlower, onComplete }) {
+  // stages:  arriving -> showing -> opening -> entering -> done
+  const [stage, setStage] = useState('arriving');
+
+  useEffect(() => {
+    const t1 = setTimeout(() => setStage('showing'),  600);   // door appears
+    const t2 = setTimeout(() => setStage('opening'),  1700);  // doors swing open
+    const t3 = setTimeout(() => setStage('entering'), 3300);  // walk through light
+    const t4 = setTimeout(() => { setStage('done'); onComplete && onComplete(); }, 4400);
+    return () => [t1, t2, t3, t4].forEach(clearTimeout);
+  }, []);
+
+  const isOpen     = stage === 'opening' || stage === 'entering';
+  const isEntering = stage === 'entering';
+
+  return h(motion.div, {
+    className: 'door-scene',
+    initial: { opacity: 0 },
+    animate: { opacity: 1 },
+    exit:    { opacity: 0, transition: { duration: 0.8 } },
+    transition: { duration: 0.7 },
+    style: { pointerEvents: 'all' },
+  },
+    // dark backdrop, warming as the door opens
+    h(motion.div, {
+      className: 'absolute inset-0',
+      animate: {
+        background: isOpen
+          ? 'radial-gradient(ellipse at center, rgba(120,70,30,0.92) 0%, rgba(20,10,5,0.98) 80%)'
+          : 'radial-gradient(ellipse at center, rgba(60,30,10,0.85) 0%, rgba(20,10,5,0.98) 70%)',
+      },
+      transition: { duration: 1.5 },
+    }),
+
+    // a soft falling preview of the room's flower (lets her see what's coming)
+    h(FlowerRain, { type: roomFlower, count: 14 }),
+    h(ParticlesLayer, { count: 30 }),
+
+    // ROOM NAME above the door
+    h(motion.div, {
+      className: 'absolute inset-x-0 top-[8%] text-center z-10 px-4',
+      initial: { opacity: 0, y: -30, letterSpacing: '0.8em' },
+      animate: {
+        opacity: isEntering ? 0 : 1,
+        y: 0,
+        letterSpacing: '0.5em',
+      },
+      transition: { duration: 1.2, ease: 'easeOut' },
+    },
+      h('p', {
+        className: 'f-marcellus tracking-[0.5em] text-xs uppercase mb-3 gold-text',
+      }, roomNumber),
+      h(motion.h2, {
+        initial: { opacity: 0, scale: 0.9, filter: 'blur(8px)' },
+        animate: { opacity: 1, scale: 1, filter: 'blur(0px)' },
+        transition: { duration: 1.4, delay: 0.3 },
+        className: 'f-display text-5xl sm:text-6xl md:text-8xl gold-text soft-glow',
+      }, roomName),
+    ),
+
+    // halo that blooms when the door opens
+    h('div', { className: `door-halo ${isOpen ? 'lit' : ''}` }),
+
+    // THE DOOR — frame, arch, double leaves
+    h(motion.div, {
+      className: 'absolute',
+      style: { top: '50%', left: '50%', transform: 'translate(-50%, -50%)' },
+      initial: { opacity: 0, scale: 0.85, y: 40 },
+      animate: {
+        opacity: 1,
+        scale: isEntering ? 4 : 1,
+        y: 0,
+      },
+      transition: isEntering
+        ? { duration: 1.4, ease: [0.7, 0, 0.84, 0] }
+        : { duration: 1.2, ease: [0.22, 1, 0.36, 1] },
+    },
+      h('div', { className: 'door-frame' },
+        // arched stained-glass top
+        h('div', { className: 'door-arch' }),
+
+        // the double doors
+        h('div', { className: `door-pair ${isOpen ? 'opening' : ''}` },
+          // LEFT leaf
+          h('div', { className: 'door-leaf left' },
+            h('div', { className: 'panel upper' },
+              h('span', { className: 'rivet tl' }),
+              h('span', { className: 'rivet tr' }),
+              h('span', { className: 'rivet bl' }),
+              h('span', { className: 'rivet br' }),
+            ),
+            h('div', { className: 'panel lower' },
+              h('span', { className: 'rivet tl' }),
+              h('span', { className: 'rivet tr' }),
+              h('span', { className: 'rivet bl' }),
+              h('span', { className: 'rivet br' }),
+            ),
+            h('div', { className: 'knocker' }),
+          ),
+          // RIGHT leaf
+          h('div', { className: 'door-leaf right' },
+            h('div', { className: 'panel upper' },
+              h('span', { className: 'rivet tl' }),
+              h('span', { className: 'rivet tr' }),
+              h('span', { className: 'rivet bl' }),
+              h('span', { className: 'rivet br' }),
+            ),
+            h('div', { className: 'panel lower' },
+              h('span', { className: 'rivet tl' }),
+              h('span', { className: 'rivet tr' }),
+              h('span', { className: 'rivet bl' }),
+              h('span', { className: 'rivet br' }),
+            ),
+            h('div', { className: 'knocker' }),
+          ),
+        ),
+
+        // light source BEHIND the doors (becomes visible when they open)
+        h('div', { className: 'door-light-source' }),
+      ),
+    ),
+
+    // bright wash at the very end of "entering" — light overtaking the screen
+    h(motion.div, {
+      className: 'absolute inset-0 pointer-events-none',
+      initial: { opacity: 0 },
+      animate: { opacity: isEntering ? 1 : 0 },
+      transition: { duration: 1.2, delay: 0.4 },
+      style: {
+        background:
+          'radial-gradient(ellipse at center, rgba(255,235,200,0.95) 0%, rgba(255,200,130,0.7) 30%, rgba(201,123,117,0.3) 60%, transparent 90%)',
+      },
+    }),
+
+    // tiny hint
+    h(motion.p, {
+      className: 'absolute inset-x-0 bottom-[10%] text-center f-fraunces italic',
+      initial: { opacity: 0 },
+      animate: {
+        opacity: stage === 'showing' ? 0.85 : 0,
+      },
+      transition: { duration: 1 },
+      style: { color: 'var(--gold-glow)' },
+    }, 'the door opens for you…')
+  );
+}
+
+
+/* ====================================================================
+   INTRO / LOADING SCREEN
+   ==================================================================== */
+function IntroScreen({ onEnter }) {
+  const [phase, setPhase] = useState('loading');
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    let p = 0;
+    const tick = setInterval(() => {
+      p += 1 + Math.random() * 3;
+      if (p >= 100) { p = 100; clearInterval(tick); setTimeout(() => setPhase('ready'), 600); }
+      setProgress(p);
+    }, 80);
+    return () => clearInterval(tick);
+  }, []);
+
+  return h(motion.div, {
+    className: 'fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden',
+    style: { background: 'radial-gradient(ellipse at center, #f7efe2 0%, #e6d3a8 40%, #c69f7b 100%)' },
+    exit: { opacity: 0, transition: { duration: 1.4, ease: 'easeInOut' } },
+  },
+    h('div', { className: 'absolute inset-0 grain' }),
+
+    // decorative flowers
+    h(motion.div, { className: 'absolute', style: { top: '8%', left: '6%' },
+      initial: { opacity: 0, scale: 0, rotate: -90 },
+      animate: { opacity: 1, scale: 1, rotate: -15 },
+      transition: { duration: 1.6, delay: 0.2 },
+    }, h(CSSRose, { size: 110 })),
+    h(motion.div, { className: 'absolute', style: { top: '12%', right: '8%' },
+      initial: { opacity: 0, scale: 0, rotate: 90 },
+      animate: { opacity: 1, scale: 1, rotate: 18 },
+      transition: { duration: 1.6, delay: 0.4 },
+    }, h(CSSSakura, { size: 100 })),
+    h(motion.div, { className: 'absolute', style: { bottom: '14%', left: '10%' },
+      initial: { opacity: 0, scale: 0 },
+      animate: { opacity: 1, scale: 1 },
+      transition: { duration: 1.6, delay: 0.6 },
+    }, h(CSSLily, { size: 90 })),
+    h(motion.div, { className: 'absolute', style: { bottom: '10%', right: '12%' },
+      initial: { opacity: 0, scale: 0 },
+      animate: { opacity: 1, scale: 1 },
+      transition: { duration: 1.6, delay: 0.8 },
+    }, h(CSSDaisy, { size: 80 })),
+
+    h('div', { className: 'relative z-10 text-center px-6 max-w-3xl' },
+      h(motion.div, {
+        initial: { opacity: 0, y: 30 }, animate: { opacity: 1, y: 0 },
+        transition: { duration: 1.6 },
+        className: 'mb-4',
+      },
+        h('p', { className: 'f-marcellus tracking-[0.5em] text-xs md:text-sm uppercase', style: { color: 'var(--coffee)' } },
+          'A private exhibition · for one'
+        )
+      ),
+      h(motion.h1, {
+        initial: { opacity: 0, y: 40, filter: 'blur(8px)' },
+        animate: { opacity: 1, y: 0, filter: 'blur(0px)' },
+        transition: { duration: 2.2, delay: 0.3 },
+        className: 'f-display text-7xl md:text-9xl leading-none gold-text soft-glow my-2',
+      }, 'The Museum'),
+      h(motion.h2, {
+        initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 },
+        transition: { duration: 1.6, delay: 0.7 },
+        className: 'f-fraunces italic text-2xl md:text-4xl',
+        style: { color: 'var(--burgundy)' },
+      }, 'of Us'),
+      h(motion.div, {
+        initial: { opacity: 0 }, animate: { opacity: 1 },
+        transition: { duration: 1.4, delay: 1.2 },
+        className: 'divider-ornament my-8 max-w-md mx-auto',
+      }, h('span', { className: 'f-serif italic text-sm', style: { color: 'var(--coffee)' } }, '✦')),
+      h(motion.p, {
+        initial: { opacity: 0 }, animate: { opacity: 1 },
+        transition: { duration: 1.4, delay: 1.4 },
+        className: 'f-fraunces italic text-lg md:text-xl px-4',
+        style: { color: 'var(--coffee-deep)' },
+      }, '"One year. One love. A thousand small miracles, framed in gold."'),
+
+      h('div', { className: 'mt-12 h-20 flex items-center justify-center' },
+        phase === 'loading'
+          ? h('div', { className: 'w-full max-w-xs' },
+              h('div', { className: 'h-[2px] w-full overflow-hidden', style: { background: 'rgba(90,58,26,0.2)' } },
+                h('div', {
+                  style: {
+                    width: `${progress}%`, height: '100%',
+                    background: 'linear-gradient(90deg, var(--rose-gold), var(--gold-glow))',
+                    transition: 'width 0.15s ease',
+                    boxShadow: '0 0 12px rgba(232,201,138,0.8)',
+                  },
+                })
+              ),
+              h('p', { className: 'f-marcellus tracking-[0.4em] text-xs uppercase mt-4', style: { color: 'var(--coffee)' } },
+                'preparing the gallery…')
+            )
+          : h(motion.button, {
+              initial: { opacity: 0, scale: 0.9 }, animate: { opacity: 1, scale: 1 },
+              transition: { duration: 0.8 },
+              whileHover: { scale: 1.04, letterSpacing: '0.6em' },
+              whileTap: { scale: 0.97 },
+              onClick: onEnter,
+              className: 'group relative px-12 py-4 f-marcellus uppercase text-sm tracking-[0.4em] overflow-hidden',
+              style: {
+                color: 'var(--cream)',
+                background: 'linear-gradient(135deg, #6b2c2a 0%, #8a5a2b 100%)',
+                border: '1px solid rgba(232,201,138,0.5)',
+                boxShadow: '0 10px 30px -10px rgba(60,30,10,0.5), 0 0 20px rgba(232,201,138,0.3)',
+              },
+            },
+              h('span', { className: 'relative z-10' }, 'Enter the Museum')
+            )
+      )
+    ),
+  );
+}
+
+
+/* ====================================================================
+   HALLWAY / HUB — between rooms, shows all doors
+   ==================================================================== */
+function Hallway({ currentRoomId, onPickRoom }) {
+  return h('div', { className: 'min-h-screen bg-hub grain relative overflow-hidden' },
+
+    // walls
+    h('div', { className: 'absolute inset-x-0 top-0 h-1/3 hallway-wall opacity-30' }),
+    h('div', { className: 'absolute inset-x-0 bottom-0 h-1/4 hallway-floor opacity-50' }),
+
+    // ambient candles
+    h('div', { className: 'absolute candlelight pointer-events-none', style: { top: '5%', left: '15%', width: '30%', height: '60%' } }),
+    h('div', { className: 'absolute candlelight pointer-events-none', style: { top: '10%', right: '15%', width: '30%', height: '60%' } }),
+
+    h(ParticlesLayer, { count: 30 }),
+
+    h('div', { className: 'relative z-10 max-w-7xl mx-auto px-6 py-20 md:py-28' },
+      h(motion.div, {
+        initial: { opacity: 0, y: 30 },
+        animate: { opacity: 1, y: 0 },
+        transition: { duration: 1.4 },
+        className: 'text-center mb-16',
+      },
+        h('p', { className: 'f-marcellus tracking-[0.5em] text-xs uppercase mb-3 gold-text' }, 'The Hallway'),
+        h('h2', { className: 'f-display text-6xl md:text-8xl gold-text soft-glow' }, 'Pick a room'),
+        h('p', { className: 'f-fraunces italic text-lg md:text-xl mt-3', style: { color: 'var(--candle)' } },
+          'every door opens differently. every flower falls differently.'),
+      ),
+
+      h('div', { className: 'grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-10' },
+        ROOMS.map((r, i) =>
+          h(motion.div, {
+            key: r.id,
+            initial: { opacity: 0, y: 50 },
+            animate: { opacity: 1, y: 0 },
+            transition: { duration: 1, delay: i * 0.1 },
+            whileHover: { y: -10, scale: 1.04 },
+            className: `room-card ${currentRoomId === r.id ? 'pointer-events-none' : ''}`,
+            onClick: () => currentRoomId !== r.id && onPickRoom(r.id),
+          },
+            h('div', { className: 'relative' },
+              h('p', {
+                className: 'f-marcellus tracking-[0.4em] text-[10px] uppercase text-center mb-3',
+                style: { color: 'var(--gold-glow)' },
+              }, r.subtitle),
+              h('div', { className: 'door-mini' },
+                h('div', {
+                  className: 'absolute inset-0 flex items-center justify-center f-display gold-text',
+                  style: { fontSize: '4rem', textShadow: '0 4px 12px rgba(0,0,0,0.5)' },
+                }, r.numeral),
+                h('div', { className: 'door-glow' }),
+              ),
+              h('p', {
+                className: 'f-fraunces italic text-center mt-3',
+                style: { color: 'var(--cream)' },
+              }, r.title),
+              currentRoomId === r.id && h('p', {
+                className: 'f-hand text-center text-sm mt-1',
+                style: { color: 'var(--candle)' },
+              }, '(you are here)'),
+            )
+          )
+        )
+      )
+    )
+  );
+}
+
+
+/* ====================================================================
+   ROOM SHELL — wraps each room with flower rain + nav
+   ==================================================================== */
+function RoomShell({ room, idx, children }) {
+  return h('div', {
+    className: `relative min-h-screen ${room.bg} grain overflow-hidden`,
+  },
+    h(FlowerRain, { type: room.flower, count: 24 }),
+    h(ParticlesLayer, { count: 18 }),
+    h('div', { className: 'relative z-10' }, children),
+  );
+}
+
+
+/* ====================================================================
+   ROOM I — WELCOME
+   ==================================================================== */
+function WelcomeRoom() {
+  return h('div', { className: 'min-h-screen flex items-center justify-center px-6 py-20 md:py-32 relative' },
+    // corner flowers
+    h('div', { className: 'absolute top-10 left-6 md:top-16 md:left-16 opacity-90' }, h(CSSSakura, { size: 80 })),
+    h('div', { className: 'absolute top-10 right-6 md:top-16 md:right-16 opacity-90' }, h(CSSRose, { size: 80 })),
+    h('div', { className: 'absolute bottom-32 left-10 md:bottom-20 md:left-24 opacity-80' }, h(CSSDaisy, { size: 60 })),
+    h('div', { className: 'absolute bottom-32 right-10 md:bottom-20 md:right-24 opacity-80' }, h(CSSLily, { size: 70 })),
+
+    h('div', { className: 'relative z-10 text-center max-w-4xl' },
+      h(motion.p, {
+        initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 },
+        transition: { duration: 1.2 },
+        className: 'f-marcellus tracking-[0.5em] text-xs uppercase mb-6',
+        style: { color: 'var(--coffee)' },
+      }, `Room I · ${CONFIG.anniversaryDate}`),
+
+      h(motion.h2, {
+        initial: { opacity: 0, y: 30, filter: 'blur(8px)' },
+        animate: { opacity: 1, y: 0, filter: 'blur(0px)' },
+        transition: { duration: 1.8, delay: 0.2 },
+        className: 'f-display text-7xl md:text-[10rem] leading-[0.9] gold-text soft-glow mb-4',
+      }, `heyooo, ${CONFIG.herName}`),
+
+      h(motion.div, {
+        initial: { opacity: 0 }, animate: { opacity: 1 },
+        transition: { duration: 1, delay: 0.6 },
+        className: 'f-fraunces italic text-2xl md:text-3xl min-h-[7rem] md:min-h-[9rem]',
+        style: { color: 'var(--burgundy)' },
+      },
+        h(Typewriter, { lines: CONFIG.welcomeTypewriter, startDelay: 1400, speed: 50, lineDelay: 900 })
+      ),
+
+      h(motion.div, {
+        initial: { opacity: 0 }, animate: { opacity: 1 },
+        transition: { duration: 1, delay: 2.5 },
+        className: 'divider-ornament mt-12 max-w-md mx-auto',
+      }, h('span', { style: { color: 'var(--rose-gold)' } }, '❦')),
+
+      h(motion.div, {
+        initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 },
+        transition: { duration: 1.4, delay: 3 },
+        className: 'mt-12 space-y-6 max-w-2xl mx-auto',
+      },
+        CONFIG.welcomeProse.map((p, i) =>
+          h('p', {
+            key: i,
+            className: 'f-fraunces italic text-base md:text-lg leading-relaxed',
+            style: { color: 'var(--coffee-deep)' },
+          }, p)
+        )
+      ),
+
+      h(motion.div, {
+        initial: { opacity: 0 }, animate: { opacity: [0, 0.7, 0.5] },
+        transition: { duration: 2, delay: 4 },
+        className: 'mt-20 f-marcellus tracking-[0.4em] text-xs uppercase',
+        style: { color: 'var(--coffee)' },
+      }, 'when you\'re ready  →')
+    )
+  );
+}
+
+
+/* ====================================================================
+   ROOM II — MEMORY GALLERY
+   ==================================================================== */
+function MemoryGallery() {
+  return h('div', { className: 'min-h-screen px-6 py-20 md:py-32' },
+    h('div', { className: 'max-w-7xl mx-auto' },
+
+      h(motion.div, {
+        initial: { opacity: 0, y: 30 },
+        animate: { opacity: 1, y: 0 },
+        transition: { duration: 1.2 },
+        className: 'text-center mb-16',
+      },
+        h('p', { className: 'f-marcellus tracking-[0.5em] text-xs uppercase mb-4', style: { color: 'var(--coffee)' } }, 'Room II'),
+        h('h2', { className: 'f-display text-6xl md:text-8xl gold-text soft-glow' }, 'The Gallery of Us'),
+        h('p', { className: 'f-fraunces italic text-lg md:text-xl mt-4', style: { color: 'var(--burgundy)' } },
+          'frames, polaroids, and the moments that refuse to be forgotten'),
+        h('div', {
+          className: 'mt-8 inline-block px-6 py-3 vintage-paper f-hand text-lg max-w-2xl',
+          style: { borderRadius: '2px', color: 'var(--coffee-deep)' },
+        }, `"${CONFIG.galleryPlaque}"`),
+      ),
+
+      h('div', { className: 'grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12' },
+        CONFIG.memories.map((m, i) => h(MemoryFrame, { key: i, memory: m, index: i }))
+      )
+    )
+  );
+}
+
+function MemoryFrame({ memory, index }) {
+  const isPolaroid = memory.style === 'polaroid';
+  return h(motion.div, {
+    initial: { opacity: 0, y: 60, rotate: 0 },
+    whileInView: { opacity: 1, y: 0, rotate: memory.rotation || 0 },
+    viewport: { once: true, amount: 0.2 },
+    transition: { duration: 1.2, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] },
+    whileHover: { rotate: 0, y: -8, scale: 1.04, transition: { duration: 0.4 } },
+    className: 'relative paper-float',
+  },
+    h('div', { className: isPolaroid ? 'polaroid' : 'museum-frame' },
+      // IMAGE PLACEHOLDER — set memory.imageUrl in CONFIG.memories
+      h('div', {
+        className: 'img-placeholder aspect-[4/5] overflow-hidden',
+        style: {
+          backgroundImage: memory.imageUrl ? `url("${memory.imageUrl}")` : undefined,
+          backgroundSize: 'cover', backgroundPosition: 'center',
+        },
+      }, !memory.imageUrl && h('span', null, 'place a photo here')),
+
+      h('div', { className: `text-center mt-4 ${isPolaroid ? 'px-2' : 'pt-4'}` },
+        h('p', {
+          className: 'f-hand text-2xl',
+          style: { color: isPolaroid ? 'var(--coffee-deep)' : 'var(--cream)' },
+        }, memory.caption),
+        h('p', {
+          className: 'f-marcellus tracking-[0.3em] text-[10px] uppercase mt-2',
+          style: { color: isPolaroid ? 'var(--coffee)' : 'rgba(247,239,226,0.7)' },
+        }, memory.date)
+      )
+    )
+  );
+}
+
+
+/* ====================================================================
+   ROOM III — OUR CHAOS
+   ==================================================================== */
+function OurChaos() {
+  return h('div', { className: 'min-h-screen px-6 py-20 md:py-32' },
+    h('div', { className: 'max-w-6xl mx-auto' },
+
+      h(motion.div, {
+        initial: { opacity: 0, y: 30 }, animate: { opacity: 1, y: 0 },
+        transition: { duration: 1.2 },
+        className: 'text-center mb-16',
+      },
+        h('p', { className: 'f-marcellus tracking-[0.5em] text-xs uppercase mb-4', style: { color: 'var(--marigold-deep)' } }, 'Room III'),
+        h('h2', { className: 'f-display text-6xl md:text-8xl gold-text soft-glow' }, 'Our Beautiful Chaos'),
+        h('p', { className: 'f-fraunces italic text-lg md:text-xl mt-4', style: { color: 'var(--burgundy)' } },
+          'exhibits salvaged from the wreckage of how absurdly cute we are'),
+      ),
+
+      h('div', { className: 'grid grid-cols-1 md:grid-cols-2 gap-8' },
+        CONFIG.chaosLines.map((c, i) =>
+          h(motion.div, {
+            key: i,
+            initial: { opacity: 0, y: 40 },
+            whileInView: { opacity: 1, y: 0 },
+            viewport: { once: true, amount: 0.2 },
+            transition: { duration: 0.9, delay: i * 0.08 },
+            whileHover: { scale: 1.03, rotate: 0 },
+            style: { transform: `rotate(${i % 2 ? 1.5 : -1.5}deg)` },
+          },
+            c.type === 'error'
+              ? h('div', { className: 'error-window' },
+                  h('div', { className: 'error-titlebar' },
+                    h('div', { className: 'error-dot', style: { background: '#c97b75' } }),
+                    h('div', { className: 'error-dot', style: { background: '#e8c98a' } }),
+                    h('div', { className: 'error-dot', style: { background: '#a8c594' } }),
+                    h('span', { className: 'ml-2 f-marcellus' }, c.title)
+                  ),
+                  h('div', { className: 'p-6 md:p-8' },
+                    h('div', { className: 'flex items-start gap-4' },
+                      h('div', {
+                        className: 'flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center text-2xl',
+                        style: { background: 'rgba(201,123,117,0.2)', color: 'var(--burgundy)' },
+                      }, '♥'),
+                      h('div', null,
+                        h('p', { className: 'f-fraunces text-lg md:text-xl leading-snug', style: { color: 'var(--ink)' } }, c.body),
+                        h('div', { className: 'flex gap-3 mt-5' },
+                          h('button', {
+                            className: 'px-4 py-1.5 f-marcellus tracking-[0.2em] uppercase text-xs',
+                            style: { background: 'var(--burgundy)', color: 'var(--cream)' },
+                          }, 'Ignore'),
+                          h('button', {
+                            className: 'px-4 py-1.5 f-marcellus tracking-[0.2em] uppercase text-xs',
+                            style: { background: 'transparent', color: 'var(--coffee)', border: '1px solid var(--coffee)' },
+                          }, 'Kiss her')
+                        )
+                      )
+                    )
+                  )
+                )
+              : h('div', { className: 'p-8 md:p-10 vintage-paper', style: { borderRadius: '4px' } },
+                  h('p', {
+                    className: 'f-hand text-2xl md:text-3xl leading-snug',
+                    style: { color: 'var(--coffee-deep)' },
+                  }, c.body),
+                  h('div', {
+                    className: 'mt-4 text-right f-marcellus tracking-[0.3em] text-xs uppercase',
+                    style: { color: 'var(--coffee)' },
+                  }, c.type === 'flirt' ? '— a flirt, filed' : '— a tease, framed')
+                )
+          )
+        )
+      ),
+
+      h(motion.p, {
+        initial: { opacity: 0 }, whileInView: { opacity: 1 },
+        viewport: { once: true },
+        transition: { duration: 1.2, delay: 0.3 },
+        className: 'text-center f-hand text-2xl md:text-3xl mt-16',
+        style: { color: 'var(--marigold-deep)' },
+      }, CONFIG.chaosFooter)
+    )
+  );
+}
+
+
+/* ====================================================================
+   ROOM IV — LOVE LETTER
+   ==================================================================== */
+function LoveLetterRoom() {
+  return h('div', { className: 'relative min-h-screen px-4 py-20 md:py-32' },
+
+    // candlelight
+    h('div', { className: 'absolute candlelight pointer-events-none', style: { top: '-10%', left: '20%', width: '60%', height: '120%' } }),
+    h('div', { className: 'absolute candlelight pointer-events-none', style: { bottom: '0', right: '10%', width: '50%', height: '60%' } }),
+
+    // pressed flowers around
+    h('div', { className: 'absolute top-20 left-4 md:left-20 opacity-70', style: { transform: 'rotate(-20deg)' } }, h(CSSRose, { size: 80 })),
+    h('div', { className: 'absolute top-32 right-4 md:right-24 opacity-60', style: { transform: 'rotate(25deg)' } }, h(CSSLily, { size: 70 })),
+    h('div', { className: 'absolute bottom-40 left-8 md:left-32 opacity-60', style: { transform: 'rotate(40deg)' } }, h(CSSDaisy, { size: 60 })),
+    h('div', { className: 'absolute bottom-32 right-8 md:right-32 opacity-70', style: { transform: 'rotate(-15deg)' } }, h(CSSSakura, { size: 75 })),
+
+    h('div', { className: 'relative z-10 max-w-3xl mx-auto' },
+
+      h(motion.div, {
+        initial: { opacity: 0, y: 30 }, animate: { opacity: 1, y: 0 },
+        transition: { duration: 1.4 },
+        className: 'text-center mb-12',
+      },
+        h('p', {
+          className: 'f-marcellus tracking-[0.5em] text-xs uppercase mb-4',
+          style: { color: 'var(--gold-glow)' },
+        }, 'Room IV  ·  read by candlelight'),
+        h('h2', { className: 'f-display text-6xl md:text-8xl gold-text soft-glow' }, 'The Letter'),
+        h('p', { className: 'f-fraunces italic text-base md:text-lg mt-3', style: { color: 'var(--candle)' } },
+          'I wrote this with a pen that ran out of ink twice.')
+      ),
+
+      h(motion.div, {
+        initial: { opacity: 0, scale: 0.95, rotate: -2 },
+        animate: { opacity: 1, scale: 1, rotate: 0 },
+        transition: { duration: 1.8, delay: 0.4, ease: [0.22, 1, 0.36, 1] },
+      },
+        h('div', {
+          className: 'vintage-paper relative p-10 md:p-16 paper-float',
+          style: {
+            borderRadius: '2px',
+            clipPath: 'polygon(0% 2%, 2% 0%, 98% 1%, 100% 3%, 99% 97%, 97% 100%, 3% 99%, 1% 96%)',
+          },
+        },
+          // wax seal
+          h('div', { className: 'flex justify-center mb-8' },
+            h('div', {
+              className: 'w-16 h-16 rounded-full flex items-center justify-center f-display text-3xl',
+              style: {
+                background: 'radial-gradient(circle at 30% 30%, #c97b75 0%, #6b2c2a 70%, #3a1010 100%)',
+                color: '#fbe0d8',
+                boxShadow: '0 6px 14px rgba(0,0,0,0.4), inset 0 -4px 8px rgba(0,0,0,0.3), inset 0 4px 8px rgba(255,255,255,0.2)',
+                textShadow: '0 1px 2px rgba(0,0,0,0.4)',
+              },
+            }, '&')
+          ),
+
+          h('p', { className: 'f-hand text-3xl md:text-4xl mb-8', style: { color: 'var(--coffee-deep)' } },
+            CONFIG.loveLetter.salutation),
+
+          CONFIG.loveLetter.body.map((p, i) =>
+            h('p', {
+              key: i,
+              className: 'f-fraunces text-lg md:text-xl leading-[1.9] mb-6',
+              style: { color: 'var(--ink)' },
+            }, p)
+          ),
+
+          h('div', { className: 'flex justify-center my-10' },
+            h('span', { className: 'f-display text-3xl', style: { color: 'var(--coffee)' } }, '✦ ❦ ✦')
+          ),
+
+          h('div', {
+            className: 'text-center my-10 px-4 py-8',
+            style: {
+              borderTop: '1px dashed rgba(90,58,26,0.3)',
+              borderBottom: '1px dashed rgba(90,58,26,0.3)',
+            },
+          },
+            CONFIG.loveLetter.verse.map((v, i) =>
+              h('p', {
+                key: i,
+                className: 'f-fraunces italic text-xl md:text-2xl leading-relaxed',
+                style: { color: 'var(--burgundy)' },
+              }, v)
+            )
+          ),
+
+          h('p', {
+            className: 'f-fraunces italic text-base mt-8 mb-2',
+            style: { color: 'rgba(60,30,10,0.7)' },
+          }, CONFIG.loveLetter.postscript),
+
+          h('p', { className: 'f-hand text-2xl md:text-3xl mt-10', style: { color: 'var(--coffee-deep)' } },
+            CONFIG.loveLetter.closing),
+          h('p', { className: 'f-hand text-3xl md:text-4xl mt-2', style: { color: 'var(--burgundy)' } },
+            CONFIG.loveLetter.signature)
+        )
+      ),
+    )
+  );
+}
+
+
+/* ====================================================================
+   ROOM V — FLOWER GARDEN
+   ==================================================================== */
+function FlowerGarden() {
+  const flowers = useMemo(() => Array.from({ length: 18 }).map((_, i) => ({
+    id: i,
+    type: i % 4 === 0 ? 'daisy' : i % 4 === 1 ? 'rose' : i % 4 === 2 ? 'lily' : 'sakura',
+    left: (i * 6 + (i % 4) * 9) % 95,
+    bottom: (i % 5) * 18 + Math.random() * 14,
+    size: 50 + (i % 4) * 20,
+    delay: i * 0.12,
+  })), []);
+
+  return h('div', { className: 'relative min-h-screen px-6 py-20 md:py-32 overflow-hidden' },
+    h('div', { className: 'max-w-6xl mx-auto relative z-10' },
+
+      h(motion.div, {
+        initial: { opacity: 0, y: 30 }, animate: { opacity: 1, y: 0 },
+        transition: { duration: 1.2 },
+        className: 'text-center mb-12',
+      },
+        h('p', { className: 'f-marcellus tracking-[0.5em] text-xs uppercase mb-4', style: { color: 'var(--burgundy)' } }, 'Room V'),
+        h('h2', { className: 'f-display text-6xl md:text-8xl gold-text soft-glow' }, 'Her Garden'),
+        h('p', {
+          className: 'f-fraunces italic text-lg md:text-xl mt-4 max-w-2xl mx-auto',
+          style: { color: 'var(--burgundy)' },
+        }, CONFIG.gardenIntro)
+      ),
+
+      h('div', { className: 'grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 mb-20' },
+        CONFIG.gardenQuotes.map((g, i) =>
+          h(motion.div, {
+            key: i,
+            initial: { opacity: 0, y: 40 },
+            whileInView: { opacity: 1, y: 0 },
+            viewport: { once: true, amount: 0.2 },
+            transition: { duration: 1, delay: i * 0.1 },
+            whileHover: { y: -6, scale: 1.02 },
+            className: 'relative p-8 md:p-10',
+            style: {
+              background: 'rgba(247,239,226,0.75)',
+              backdropFilter: 'blur(6px)',
+              borderRadius: '4px',
+              border: '1px solid rgba(201,123,117,0.3)',
+              boxShadow: '0 20px 40px -20px rgba(107,44,42,0.3)',
+            },
+          },
+            h('span', {
+              className: 'absolute top-2 left-4 f-display text-6xl leading-none',
+              style: { color: 'var(--rose-deep)', opacity: 0.5 },
+            }, '"'),
+            h('p', {
+              className: 'f-fraunces italic text-xl md:text-2xl leading-relaxed pl-6 pt-2',
+              style: { color: 'var(--burgundy)' },
+            }, g.q),
+            h('p', {
+              className: 'f-hand text-base md:text-lg mt-4 pl-6 text-right',
+              style: { color: 'var(--coffee)' },
+            }, g.author),
+            h('div', { className: 'absolute -bottom-3 -right-3' },
+              i % 4 === 0 ? h(CSSRose, { size: 50 }) :
+              i % 4 === 1 ? h(CSSDaisy, { size: 45 }) :
+              i % 4 === 2 ? h(CSSLily, { size: 50 }) :
+                            h(CSSSakura, { size: 45 })
+            )
+          )
+        )
+      ),
+    ),
+
+    // flower field at bottom
+    h('div', { className: 'absolute inset-x-0 bottom-0 h-[420px] pointer-events-none' },
+      flowers.map(f =>
+        h(motion.div, {
+          key: f.id,
+          initial: { scale: 0, opacity: 0, y: 30 },
+          whileInView: { scale: 1, opacity: 1, y: 0 },
+          viewport: { once: true, amount: 0.1 },
+          transition: { duration: 1.2, delay: f.delay },
+          className: 'absolute',
+          style: { left: `${f.left}%`, bottom: `${f.bottom}px` },
+        },
+          h('div', {
+            style: {
+              position: 'absolute', bottom: -60, left: '50%',
+              transform: 'translateX(-50%)',
+              width: 3, height: 80,
+              background: 'linear-gradient(180deg, #6a8d4a 0%, #3d5828 100%)',
+              borderRadius: '2px',
+            },
+          }),
+          f.type === 'rose'   ? h(CSSRose,   { size: f.size }) :
+          f.type === 'daisy'  ? h(CSSDaisy,  { size: f.size }) :
+          f.type === 'lily'   ? h(CSSLily,   { size: f.size }) :
+                                h(CSSSakura, { size: f.size })
+        )
+      )
+    ),
+
+    h('div', {
+      className: 'absolute inset-x-0 bottom-0 h-40 pointer-events-none',
+      style: { background: 'linear-gradient(0deg, rgba(217,154,142,0.6), transparent)' },
+    })
+  );
+}
+
+
+/* ====================================================================
+   ROOM VI — FUTURE
+   ==================================================================== */
+function FutureRoom() {
+  return h('div', { className: 'relative min-h-screen px-6 py-20 md:py-32 overflow-hidden' },
+    h('div', { className: 'absolute inset-0 starfield opacity-50 pointer-events-none' }),
+
+    h('div', { className: 'max-w-6xl mx-auto relative z-10' },
+
+      h(motion.div, {
+        initial: { opacity: 0, y: 30 }, animate: { opacity: 1, y: 0 },
+        transition: { duration: 1.2 },
+        className: 'text-center mb-16',
+      },
+        h('p', {
+          className: 'f-marcellus tracking-[0.5em] text-xs uppercase mb-4',
+          style: { color: 'var(--gold-glow)' },
+        }, 'Room VI'),
+        h('h2', { className: 'f-display text-6xl md:text-8xl gold-text soft-glow' }, 'The Rooms Ahead'),
+        h('p', {
+          className: 'f-fraunces italic text-lg md:text-xl mt-4',
+          style: { color: 'var(--cream)' },
+        }, 'a small museum of futures I want with you')
+      ),
+
+      h('div', { className: 'grid grid-cols-1 md:grid-cols-2 gap-8' },
+        CONFIG.futureDreams.map((d, i) =>
+          h(motion.div, {
+            key: i,
+            initial: { opacity: 0, y: 40 },
+            whileInView: { opacity: 1, y: 0 },
+            viewport: { once: true, amount: 0.2 },
+            transition: { duration: 1, delay: i * 0.1 },
+            whileHover: { y: -6 },
+            className: 'relative p-8 md:p-10 group',
+            style: {
+              background: 'linear-gradient(135deg, rgba(247,239,226,0.08), rgba(247,239,226,0.02))',
+              backdropFilter: 'blur(10px)',
+              border: '1px solid rgba(232,201,138,0.25)',
+              borderRadius: '4px',
+              boxShadow: '0 20px 40px -20px rgba(0,0,0,0.5)',
+            },
+          },
+            h('div', {
+              className: 'absolute -top-6 left-8 w-12 h-12 rounded-full flex items-center justify-center text-2xl gold-text soft-glow',
+              style: {
+                background: 'radial-gradient(circle, #3a2820, #1a0f0a)',
+                border: '1px solid rgba(232,201,138,0.5)',
+              },
+            }, d.icon),
+            h('h3', {
+              className: 'f-fraunces text-2xl md:text-3xl mt-4 mb-3',
+              style: { color: 'var(--gold-glow)' },
+            }, d.title),
+            h('p', {
+              className: 'f-fraunces italic text-base md:text-lg leading-relaxed',
+              style: { color: 'var(--cream)' },
+            }, d.body)
+          )
+        )
+      ),
+
+      h(motion.div, {
+        initial: { opacity: 0 }, whileInView: { opacity: 1 },
+        viewport: { once: true },
+        transition: { duration: 1.4, delay: 0.4 },
+        className: 'text-center mt-20',
+      },
+        h('p', {
+          className: 'f-display text-5xl md:text-7xl gold-text soft-glow',
+        }, 'forever, with footnotes.'),
+        h('p', {
+          className: 'f-fraunces italic text-base md:text-lg mt-4 max-w-xl mx-auto',
+          style: { color: 'var(--cream)' },
+        }, CONFIG.futureClosing)
+      )
+    )
+  );
+}
+
+
+/* ====================================================================
+   ROOM VII — SECRET
+   ==================================================================== */
+function SecretRoom() {
+  const [unlocked, setUnlocked] = useState(false);
+  const [shake, setShake] = useState(false);
+
+  const handleClick = () => {
+    if (!unlocked) {
+      setShake(true);
+      setTimeout(() => setShake(false), 600);
+      setTimeout(() => setUnlocked(true), 300);
+    }
+  };
+
+  return h('div', { className: 'relative min-h-screen px-6 py-20 md:py-32 overflow-hidden' },
+    h('div', { className: 'absolute inset-0 starfield opacity-30 pointer-events-none' }),
+
+    h('div', { className: 'max-w-3xl mx-auto relative z-10 text-center' },
+
+      h(motion.p, {
+        initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 },
+        transition: { duration: 1 },
+        className: 'f-marcellus tracking-[0.5em] text-xs uppercase mb-4',
+        style: { color: 'var(--gold-glow)' },
+      }, 'Room VII · hidden'),
+
+      h(motion.h2, {
+        initial: { opacity: 0, y: 30 }, animate: { opacity: 1, y: 0 },
+        transition: { duration: 1.2, delay: 0.2 },
+        className: 'f-display text-6xl md:text-8xl gold-text soft-glow mb-10',
+      }, 'a small secret'),
+
+      h(motion.p, {
+        initial: { opacity: 0 }, animate: { opacity: 1 },
+        transition: { duration: 1.2, delay: 0.5 },
+        className: 'f-fraunces italic text-lg mb-12',
+        style: { color: 'var(--candle)' },
+      }, unlocked ? 'good. you opened it.' : 'tap the flower. some rooms only open when you knock gently.'),
+
+      !unlocked && h(motion.button, {
+        onClick: handleClick,
+        whileHover: { scale: 1.08 },
+        whileTap: { scale: 0.92 },
+        animate: shake ? { rotate: [0, -8, 8, -8, 8, 0] } : {},
+        transition: { duration: 0.6 },
+        className: 'inline-block mx-auto focus:outline-none',
+        style: { background: 'transparent', border: 'none', cursor: 'pointer' },
+      },
+        h(motion.div, {
+          animate: { rotate: 360 },
+          transition: { duration: 30, repeat: Infinity, ease: 'linear' },
+          className: 'soft-glow',
+        }, h(CSSRose, { size: 140 }))
+      ),
+
+      h(AnimatePresence, null,
+        unlocked && h(motion.div, {
+          key: 'reveal',
+          initial: { opacity: 0, scale: 0.6, filter: 'blur(20px)' },
+          animate: { opacity: 1, scale: 1, filter: 'blur(0px)' },
+          transition: { duration: 1.4 },
+          className: 'mt-8',
+        },
+          h(motion.div, {
+            className: 'mx-auto mb-10 heart-glow pulse-heart',
+            style: { width: 100, height: 100 },
+          },
+            h('svg', { viewBox: '0 0 24 24', width: '100%', height: '100%' },
+              h('path', {
+                d: 'M12 21s-7-4.5-9-9c-1.5-3.5 0.5-7 4-7 2 0 3.5 1 5 3 1.5-2 3-3 5-3 3.5 0 5.5 3.5 4 7-2 4.5-9 9-9 9z',
+                fill: 'url(#hgrad)',
+              }),
+              h('defs', null,
+                h('linearGradient', { id: 'hgrad', x1: '0%', y1: '0%', x2: '100%', y2: '100%' },
+                  h('stop', { offset: '0%', stopColor: '#fbe0d8' }),
+                  h('stop', { offset: '50%', stopColor: '#e9a8a0' }),
+                  h('stop', { offset: '100%', stopColor: '#6b2c2a' }),
+                )
+              )
+            )
+          ),
+
+          h('p', { className: 'f-display text-5xl md:text-7xl gold-text soft-glow mb-4' }, CONFIG.secretMessage.line1),
+          h('p', { className: 'f-fraunces italic text-xl md:text-2xl mb-4', style: { color: 'var(--candle)' } }, CONFIG.secretMessage.line2),
+          h('p', {
+            className: 'f-fraunces text-xl md:text-2xl mt-8 max-w-xl mx-auto leading-relaxed',
+            style: { color: 'var(--cream)' },
+          }, CONFIG.secretMessage.line3),
+          h('p', {
+            className: 'f-hand text-3xl md:text-4xl mt-10',
+            style: { color: 'var(--gold-glow)' },
+          }, CONFIG.secretMessage.line4),
+        )
+      )
+    )
+  );
+}
+
+
+/* ====================================================================
+   ROOM VIII — FINAL OUTRO
+   ==================================================================== */
+function FinalOutro({ onRestart }) {
+  return h('div', { className: 'relative min-h-screen px-6 py-20 md:py-32 overflow-hidden' },
+    h('div', { className: 'absolute inset-0 starfield pointer-events-none' }),
+
+    h('div', { className: 'relative z-10 max-w-3xl mx-auto text-center' },
+      h(motion.p, {
+        initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 },
+        transition: { duration: 1.2 },
+        className: 'f-marcellus tracking-[0.5em] text-xs uppercase mb-6',
+        style: { color: 'var(--gold-glow)' },
+      }, 'The Final Room'),
+
+      h(motion.h2, {
+        initial: { opacity: 0, y: 30 }, animate: { opacity: 1, y: 0 },
+        transition: { duration: 1.4, delay: 0.2 },
+        className: 'f-display text-6xl md:text-[8rem] gold-text soft-glow leading-[0.95]',
+      }, CONFIG.outroMessage),
+
+      h(motion.p, {
+        initial: { opacity: 0 }, animate: { opacity: 1 },
+        transition: { duration: 1.4, delay: 0.6 },
+        className: 'f-fraunces italic text-xl md:text-2xl mt-10 leading-relaxed',
+        style: { color: 'var(--cream)' },
+      }, CONFIG.outroSubline),
+
+      h(motion.div, {
+        initial: { opacity: 0 }, animate: { opacity: 1 },
+        transition: { duration: 1.2, delay: 0.9 },
+        className: 'divider-ornament my-16 max-w-md mx-auto',
+      }, h('span', { className: 'f-display text-3xl gold-text' }, '✦ ❦ ✦')),
+
+      h(motion.p, {
+        initial: { opacity: 0 }, animate: { opacity: 1 },
+        transition: { duration: 1.2, delay: 1.1 },
+        className: 'f-hand text-3xl md:text-4xl',
+        style: { color: 'var(--candle)' },
+      }, CONFIG.yourName),
+
+      h(motion.p, {
+        initial: { opacity: 0 }, animate: { opacity: 1 },
+        transition: { duration: 1.2, delay: 1.4 },
+        className: 'f-marcellus tracking-[0.4em] text-xs uppercase mt-16',
+        style: { color: 'var(--rose-gold)' },
+      }, '— end of exhibition —'),
+
+      h(motion.button, {
+        initial: { opacity: 0 }, animate: { opacity: 1 },
+        transition: { duration: 1, delay: 1.7 },
+        whileHover: { scale: 1.04, letterSpacing: '0.5em' },
+        onClick: onRestart,
+        className: 'mt-10 px-8 py-3 f-marcellus tracking-[0.3em] uppercase text-xs',
+        style: {
+          color: 'var(--gold-glow)',
+          border: '1px solid rgba(232,201,138,0.5)',
+          background: 'transparent',
+          cursor: 'pointer',
+        },
+      }, 'walk through it again')
+    )
+  );
+}
+
+
+/* ====================================================================
+   ROOM ROUTER — render the right room by id
+   ==================================================================== */
+function RoomRouter({ roomId, onRestart }) {
+  const room = ROOMS.find(r => r.id === roomId);
+  if (!room) return null;
+  let inner;
+  switch (roomId) {
+    case 'welcome': inner = h(WelcomeRoom);   break;
+    case 'gallery': inner = h(MemoryGallery); break;
+    case 'chaos':   inner = h(OurChaos);      break;
+    case 'letter':  inner = h(LoveLetterRoom);break;
+    case 'garden':  inner = h(FlowerGarden);  break;
+    case 'future':  inner = h(FutureRoom);    break;
+    case 'secret':  inner = h(SecretRoom);    break;
+    case 'outro':   inner = h(FinalOutro, { onRestart }); break;
+    default: inner = h(WelcomeRoom);
+  }
+  return h(RoomShell, { room, idx: ROOMS.indexOf(room) }, inner);
+}
+
+
+/* ====================================================================
+   NAVIGATION CONTROLS (prev / next / dots)
+   ==================================================================== */
+function NavControls({ currentIdx, onPrev, onNext, onGoto, onHub, disabled }) {
+  const room    = ROOMS[currentIdx];
+  const prevRoom = currentIdx > 0 ? ROOMS[currentIdx - 1] : null;
+  const nextRoom = currentIdx < ROOMS.length - 1 ? ROOMS[currentIdx + 1] : null;
+
+  return h(React.Fragment, null,
+
+    // PREV pill (bottom-left) — shows the previous room name
+    prevRoom && h(motion.button, {
+      initial: { opacity: 0, x: -30 },
+      animate: { opacity: 1, x: 0 },
+      transition: { duration: 0.8, delay: 0.4 },
+      className: 'nav-pill prev',
+      onClick: onPrev,
+      disabled,
+      title: `previous: ${prevRoom.title}`,
+    },
+      h('span', { className: 'arrow' }, '←'),
+      h('span', { className: 'label' },
+        h('span', { className: 'hint' }, 'previous room'),
+        h('span', { className: 'room' }, prevRoom.title),
+      ),
+    ),
+
+    // NEXT pill (bottom-right) — shows the next room name + breathes
+    nextRoom && h(motion.button, {
+      initial: { opacity: 0, x: 30 },
+      animate: { opacity: 1, x: 0 },
+      transition: { duration: 0.8, delay: 0.4 },
+      className: 'nav-pill next',
+      onClick: onNext,
+      disabled,
+      title: `next: ${nextRoom.title}`,
+    },
+      h('span', { className: 'label' },
+        h('span', { className: 'hint' }, 'next room'),
+        h('span', { className: 'room' }, nextRoom.title),
+      ),
+      h('span', { className: 'arrow gold' }, '→'),
+    ),
+
+    // top label (current room name, centered)
+    h(motion.div, {
+      initial: { opacity: 0, y: -20 },
+      animate: { opacity: 1, y: 0 },
+      transition: { duration: 1, delay: 0.2 },
+      className: 'fixed top-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2',
+      style: {
+        background: 'rgba(247,239,226,0.78)',
+        backdropFilter: 'blur(12px)',
+        border: '1px solid rgba(138,90,43,0.25)',
+        borderRadius: '999px',
+        boxShadow: '0 8px 24px -8px rgba(60,30,10,0.3)',
+      },
+    },
+      h('p', {
+        className: 'f-marcellus tracking-[0.4em] text-[10px] uppercase',
+        style: { color: 'var(--coffee-deep)' },
+      }, `${room.subtitle}  ·  ${room.title}`)
+    ),
+
+    // dots
+    h('div', { className: 'room-dots' },
+      ROOMS.map((r, i) =>
+        h('div', {
+          key: r.id,
+          className: `room-dot ${i === currentIdx ? 'active' : ''}`,
+          onClick: () => onGoto(i),
+          title: r.title,
+        })
+      ),
+      h('div', {
+        className: 'ml-3 pl-3 f-marcellus tracking-[0.3em] text-[10px] uppercase cursor-pointer',
+        style: { color: 'var(--coffee-deep)', borderLeft: '1px solid rgba(138,90,43,0.3)' },
+        onClick: onHub,
+      }, '↻ hub')
+    ),
+  );
+}
+
+
+/* ====================================================================
+   AUDIO TOGGLE
+   ==================================================================== */
+function AudioToggle() {
+  const [playing, setPlaying] = useState(false);
+  const toggle = () => {
+    const audio = document.getElementById('bgMusic');
+    if (!audio) return;
+    if (playing) { audio.pause(); setPlaying(false); }
+    else { audio.volume = 0.4; audio.play().catch(() => {}); setPlaying(true); }
+  };
+  return h(motion.button, {
+    initial: { opacity: 0 }, animate: { opacity: 1 },
+    transition: { delay: 1.5, duration: 1 },
+    onClick: toggle,
+    className: 'fixed top-6 right-6 z-50 w-12 h-12 rounded-full flex items-center justify-center f-marcellus',
+    style: {
+      background: 'rgba(247,239,226,0.85)',
+      backdropFilter: 'blur(10px)',
+      border: '1px solid rgba(138,90,43,0.3)',
+      color: 'var(--coffee-deep)',
+      boxShadow: '0 6px 20px rgba(60,30,10,0.25)',
+      cursor: 'pointer',
+    },
+    title: playing ? 'pause music' : 'play music',
+  }, playing ? '❚❚' : '♪');
+}
+
+
+/* ====================================================================
+   ROOT APP
+   ==================================================================== */
+function App() {
+  // 'intro' -> 'door' -> 'room' (room x) -> ... 'hub' (optional)
+  const [phase, setPhase]   = useState('intro');   // 'intro' | 'door' | 'room' | 'hub'
+  const [roomIdx, setRoomIdx] = useState(0);
+  const [transitioning, setTransitioning] = useState(false);
+
+  // scroll to top on room change
+  useEffect(() => {
+    if (phase === 'room' || phase === 'hub') {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  }, [phase, roomIdx]);
+
+  const handleEnter = () => {
+    const audio = document.getElementById('bgMusic');
+    if (audio) { audio.volume = 0.4; audio.play().catch(() => {}); }
+    setRoomIdx(0);
+    setPhase('door');
+    setTransitioning(true);
+  };
+
+  const goToRoom = (idx) => {
+    if (transitioning) return;
+    setRoomIdx(idx);
+    setPhase('door');
+    setTransitioning(true);
+  };
+  const goPrev = () => roomIdx > 0 && goToRoom(roomIdx - 1);
+  const goNext = () => roomIdx < ROOMS.length - 1 && goToRoom(roomIdx + 1);
+  const openHub = () => { if (!transitioning) setPhase('hub'); };
+  const pickFromHub = (id) => {
+    const idx = ROOMS.findIndex(r => r.id === id);
+    if (idx >= 0) goToRoom(idx);
+  };
+  const restart = () => { setRoomIdx(0); setPhase('door'); setTransitioning(true); };
+
+  const onDoorDone = () => { setTransitioning(false); setPhase('room'); };
+
+  const currentRoom = ROOMS[roomIdx];
+
+  return h(React.Fragment, null,
+    // INTRO
+    h(AnimatePresence, null,
+      phase === 'intro' && h(IntroScreen, { key: 'intro', onEnter: handleEnter })
+    ),
+
+    // DOOR transition (overlay)
+    h(AnimatePresence, null,
+      phase === 'door' && h(DoorTransition, {
+        key: `door-${roomIdx}`,
+        roomName: currentRoom.title,
+        roomNumber: currentRoom.subtitle,
+        roomFlower: currentRoom.flower,
+        onComplete: onDoorDone,
+      })
+    ),
+
+    // HUB
+    phase === 'hub' && h(motion.div, {
+      key: 'hub',
+      initial: { opacity: 0 }, animate: { opacity: 1 },
+      transition: { duration: 0.6 },
+    },
+      h(Hallway, {
+        currentRoomId: currentRoom.id,
+        onPickRoom: pickFromHub,
+      }),
+      h('button', {
+        onClick: () => setPhase('room'),
+        className: 'fixed top-6 left-6 z-50 px-4 py-2 f-marcellus tracking-[0.3em] uppercase text-xs',
+        style: {
+          background: 'rgba(247,239,226,0.85)', backdropFilter: 'blur(8px)',
+          color: 'var(--coffee-deep)',
+          border: '1px solid rgba(138,90,43,0.3)', borderRadius: '24px',
+          cursor: 'pointer',
+        },
+      }, '← back'),
+      h(AudioToggle),
+    ),
+
+    // ROOM
+    phase === 'room' && h(motion.div, {
+      key: `room-${roomIdx}`,
+      initial: { opacity: 0, scale: 0.97, filter: 'blur(8px)' },
+      animate: { opacity: 1, scale: 1, filter: 'blur(0px)' },
+      transition: { duration: 1.2, ease: [0.22, 1, 0.36, 1] },
+    },
+      h(RoomRouter, { roomId: currentRoom.id, onRestart: restart }),
+      h(NavControls, {
+        currentIdx: roomIdx,
+        onPrev: goPrev,
+        onNext: goNext,
+        onGoto: goToRoom,
+        onHub: openHub,
+        disabled: transitioning,
+      }),
+      h(AudioToggle),
+    )
+  );
+}
+
+createRoot(document.getElementById('root')).render(h(App));
+</script>
+</body>
+</html>
